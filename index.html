@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nib · Penpot design team</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Inter:wght@400;500&display=swap">
+<style>
+/* VOICE rational, quiet, precise: a studio handbook more than a dashboard
+   IDEA a printed design handbook: chapter chips, light headings, thin-line drawings on grey plates with a soft beam of colour
+   PICTURE three illustration plates per section, each line drawing lit by that section's colour; a faint dot grid behind the top of every page
+   COLOUR white ground, near-black ink, grey plates; one soft glow per section (violet, green, orange, yellow, blue, pink, coral, teal)
+   TYPE Inter Tight 400 for headings, Inter 400/500 for text
+   LAYOUT laptop: slim table of contents left, centred content column; phone: pills on top, plates scroll sideways */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#0D0E10);--plate:light-dark(#F5F5F5,#17181B);--pill:light-dark(#F2F2F2,#1D1E22);--line:light-dark(#ECECEC,#25262B);--ink:light-dark(#111113,#EDEDEF);--mute:light-dark(#6E7079,#8D9099);--soft:light-dark(#A3A5AC,#5E6168);--draw:light-dark(#1A1A1C,#D8D9DD);--dot:light-dark(rgba(17,17,19,.09),rgba(255,255,255,.07));--c:#8B7CFF}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Inter Tight',Arial,sans-serif;font-weight:400;letter-spacing:-.025em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,64px)}
+h2{font-size:clamp(26px,2.6vw,32px)}
+h3{font-size:17px;font-weight:500;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pat{position:absolute;inset:0 0 auto 0;height:620px;background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:22px 22px;-webkit-mask-image:linear-gradient(#000 20%,transparent);mask-image:linear-gradient(#000 20%,transparent);pointer-events:none;z-index:0}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100%;position:relative}
+.side{position:sticky;top:0;height:100vh;padding:24px 20px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.pills{display:flex;gap:8px;margin-bottom:26px}
+.logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-family:'Inter Tight',Arial,sans-serif;font-size:24px;letter-spacing:-.03em;margin-right:auto;padding:0 6px}
+.pills{align-items:center}
+.pillb{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:var(--pill);border:0;text-decoration:none;font-size:15px;white-space:nowrap;cursor:pointer}
+.pillb.ic{width:42px;padding:0;justify-content:center}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;padding:7px 16px;border-radius:999px;color:var(--mute);text-decoration:none;font-size:14px;border:1px solid transparent;align-self:flex-start}
+.nav a i{width:7px;height:7px;border-radius:50%;flex:none}
+.nav a:hover{color:var(--ink)}
+.nav a.on{color:var(--ink);border-color:var(--line);background:var(--bg)}
+.nav .cnt{font-size:12px;color:var(--soft)}
+.navh{font-size:12px;color:var(--soft);padding:16px 16px 4px}
+.sidefoot{margin-top:auto;font-size:12px;color:var(--soft);padding:0 16px;line-height:1.5}
+main{position:relative;z-index:1;padding:24px clamp(16px,4vw,56px) 100px;max-width:1240px;width:100%;margin:0 auto;justify-self:center}
+.top{display:flex;justify-content:flex-end;gap:8px;min-height:42px;margin-bottom:8px}
+.search{display:flex;align-items:center;gap:8px;background:var(--pill);border-radius:999px;padding:0 16px;height:42px;width:min(300px,100%)}
+.search input,.search input[type=text]{border:0;background:none;outline:none;width:100%;font-size:16px;padding:0;border-radius:0}
+.head{text-align:center;padding:56px 0 40px;display:flex;flex-direction:column;align-items:center}
+.chips{display:flex;gap:6px;justify-content:center;margin-bottom:22px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;background:var(--pill);font-size:13px;white-space:nowrap}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+.head p{color:var(--mute);font-size:17px;max-width:54ch;margin-top:18px}
+.head p.tag{font-size:14px;color:var(--soft);margin-top:10px;font-style:italic}
+.act{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 20px;border-radius:999px;border:0;background:var(--pill);cursor:pointer;font-size:15px;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:hover{opacity:.85}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:56px}
+.plate{border-radius:16px;background:var(--plate);overflow:hidden;position:relative;aspect-ratio:16/10}
+.plate::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at var(--gx,50%) 105%,color-mix(in srgb,var(--c) 70%,transparent),transparent 70%)}
+.plate svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{text-align:center;font-size:13px;color:var(--mute);margin-top:10px}
+.col{max-width:780px;margin:0 auto}
+.sec-t{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:0 0 14px;flex-wrap:wrap}
+.sec-t h2{font-size:28px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+.tab{height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px;color:var(--mute)}
+.tab.on{color:var(--ink);border-color:var(--ink)}
+.lab{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:var(--pill);font-size:12.5px;white-space:nowrap;color:var(--ink)}
+.lab i{width:6px;height:6px;border-radius:50%;background:var(--soft)}
+.av{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font-size:10.5px;font-weight:500;color:var(--ink);background:var(--pill);border:2px solid var(--bg);flex:none;position:relative}
+.av::after{content:"";position:absolute;right:-1px;bottom:-1px;width:8px;height:8px;border-radius:50%;background:var(--ac);border:2px solid var(--bg)}
+.avs{display:flex;gap:4px}
+.muted{color:var(--mute)}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+a.row:hover h3{text-decoration:underline;text-underline-offset:3px}
+.row .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--mute)}
+.right{display:flex;gap:14px;align-items:center}
+.box{background:var(--plate);border-radius:16px;padding:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px 8px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:800px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.g3{grid-template-columns:minmax(0,1fr)}}
+.tile{text-decoration:none;color:inherit;display:block}
+.tile .plate{aspect-ratio:4/3}
+.tile h3{margin-top:14px;font-size:16px}
+.tile p{font-size:13.5px;color:var(--mute);margin-top:2px}
+.tile:hover .plate::before{opacity:.85}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;margin-top:64px}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;align-items:start}
+.blk{padding:22px 0;border-bottom:1px solid var(--line)}
+.blk h4{font-size:13px;color:var(--mute);font-weight:400;margin:0 0 8px}
+.quote{background:var(--plate);border-radius:16px;padding:28px;margin-bottom:28px}
+.quote p.big{font-family:'Inter Tight',Arial,sans-serif;font-size:22px;letter-spacing:-.015em;line-height:1.3}
+.cm{display:flex;gap:12px;padding:16px 0}
+.cm .body{flex:1}
+.reply{margin-left:13px;padding-left:24px;border-left:1px solid var(--line)}
+.vote{display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:8px;align-items:center;padding:10px 14px;border-radius:12px;border:1px solid var(--line);margin-top:8px;cursor:pointer;background:none;text-align:left;width:100%;font-size:14px}
+.vote.me{border-color:var(--ink)}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;grid-column:1/-1}
+.bar i{display:block;height:100%;background:var(--c)}
+.side-k{font-size:12.5px;color:var(--mute);margin-top:20px}
+.side-k:first-child{margin-top:0}
+textarea,input[type=text],select{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;font-size:16px}
+textarea{min-height:84px;resize:vertical}
+label{display:block;font-size:13px;color:var(--mute);margin:16px 0 6px}
+.note{font-size:13.5px;color:var(--mute);text-align:center;max-width:62ch;margin:-20px auto 40px}
+.book{display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;align-items:start}
+.toc{display:flex;flex-direction:column;gap:2px;position:sticky;top:24px}
+.toc button{all:unset;font-family:Inter,Arial,sans-serif;cursor:pointer;padding:7px 14px;border-radius:999px;font-size:14px;color:var(--mute);border:1px solid transparent}
+.toc button.on{color:var(--ink);border-color:var(--line)}
+.toc button:focus-visible{outline:2px solid var(--ink)}
+.reader h2{font-size:clamp(28px,3vw,36px);margin-bottom:20px}
+.reader p{margin-top:14px;max-width:64ch}
+.res .plate{aspect-ratio:16/9}
+.res h3{margin-top:14px;font-size:16px}
+.res .ty{font-size:12.5px;color:var(--mute);margin-top:2px}
+.res .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.rec{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;font-size:13px;white-space:nowrap}
+.rec.me{border-color:var(--ink)}
+.step{display:flex;gap:14px;align-items:flex-start;padding:16px 4px;border-bottom:1px solid var(--line);cursor:pointer;margin:0;font-size:15px;color:var(--ink)}
+.step input{width:18px;height:18px;margin-top:3px;accent-color:#111;flex:none}
+.step.ok .t{text-decoration:line-through;color:var(--mute)}
+.when{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:24px;padding:22px 4px;border-bottom:1px solid var(--line);align-items:start}
+.when .d{font-family:'Inter Tight',Arial,sans-serif;font-size:22px;line-height:1.15;letter-spacing:-.02em}
+.person{display:flex;gap:14px;align-items:flex-start;padding:20px 4px;border-bottom:1px solid var(--line)}
+.person .av{width:44px;height:44px;font-size:13px}
+.digest p+p{margin-top:6px}
+.digest{font-size:14px}
+.sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.sw div{aspect-ratio:4/3;border-radius:12px;background:var(--plate);display:grid;place-items:end center;padding:10px;font-size:12.5px;color:var(--mute);position:relative;overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:16px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:400;color:var(--mute);border-top:1px solid var(--line)}
+.scroll{overflow-x:auto}
+h2.sub{font-size:24px;margin:56px 0 16px}
+.modal{position:fixed;inset:0;background:color-mix(in srgb,#000 40%,transparent);display:none;align-items:flex-start;justify-content:center;padding:6vh 16px;z-index:9;overflow:auto}
+.modal.on{display:flex}
+.modal .card{width:min(620px,100%);padding:30px;background:var(--bg);border-radius:20px}
+.foot{margin-top:120px;padding-top:40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.foot .big{font-family:'Inter Tight',Arial,sans-serif;font-size:clamp(28px,3.6vw,44px);letter-spacing:-.025em;line-height:1.05}
+.foot .big span{background:linear-gradient(90deg,#8B7CFF,#FF6FA8,#FF9A52);-webkit-background-clip:text;background-clip:text;color:transparent}
+.foot nav{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+.foot nav a{color:var(--mute);text-decoration:none}
+.foot nav a:hover{color:var(--ink)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:8px}
+.num{background:var(--plate);border-radius:16px;padding:22px;position:relative;overflow:hidden}
+.num::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 90% at 50% 120%,color-mix(in srgb,var(--c) 55%,transparent),transparent 70%)}
+.num>*{position:relative}
+.num b{display:block;font-family:'Inter Tight',Arial,sans-serif;font-weight:400;font-size:44px;letter-spacing:-.03em;line-height:1}
+.num p{font-size:13.5px;color:var(--mute);margin-top:10px}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:700px){.tools{grid-template-columns:minmax(0,1fr)!important}#sxf{grid-template-columns:minmax(0,1fr)!important}}
+.tool{background:var(--plate);border-radius:16px;padding:22px;font-size:14px}
+.tool h3{font-size:18px;margin-bottom:4px}
+.tool h4{font-size:12.5px;color:var(--mute);font-weight:400;margin:14px 0 4px}
+.meta4{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:48px}
+@media(max-width:800px){.meta4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.meta4>div{background:var(--plate);border-radius:14px;padding:16px 18px}
+.meta4 p:first-child{font-size:12.5px;color:var(--mute)}
+.meta4 p+p{margin-top:4px}
+.sb{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.sb-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute);flex-wrap:wrap}
+.sb-bar button{all:unset;cursor:pointer;padding:4px 10px;border-radius:999px;font-size:13px}
+.sb-bar button.on{background:var(--pill);color:var(--ink)}
+.sb-stage{background:#18191D;padding:44px 24px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center;min-height:180px}
+.pb{font:500 13px/1 'Work Sans',Inter,Arial,sans-serif;height:32px;padding:0 16px;border-radius:8px;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.pb.primary{background:#00D1B8;color:#0B0C0E}.pb.secondary{background:#2A2B30;color:#E8E9EA}.pb.ghost{background:transparent;color:#E8E9EA}.pb.destructive{background:#FF3277;color:#fff}
+.pb.s-hover.primary{background:#3AE2CF}.pb.s-hover.secondary{background:#36373D}.pb.s-hover.ghost{background:#2A2B30}.pb.s-hover.destructive{background:#FF5A92}
+.pb[disabled]{opacity:.4;cursor:not-allowed}
+.gh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:800px){.gh{grid-template-columns:minmax(0,1fr)}}
+.gh>div{background:var(--plate);border-radius:16px;padding:20px}
+.gh h4{font-size:12.5px;color:var(--mute);font-weight:400;margin:0 0 10px}
+.gh a{display:block;font-size:14px;text-decoration:none;padding:7px 0;border-top:1px solid var(--line)}
+.gh a span{color:var(--mute);font-size:12.5px;display:block}
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:700px){.dodont{grid-template-columns:minmax(0,1fr)}}
+.dodont>div{border-radius:16px;padding:20px;background:var(--plate);border-top:3px solid var(--c)}
+.dodont li{margin-top:6px;font-size:14px}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+.fade{animation:f .3s ease-out}
+@keyframes f{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}}
+@media(max-width:960px){.app{grid-template-columns:minmax(0,1fr)}.side{position:sticky;height:auto;flex-direction:row;align-items:center;padding:10px 12px;overflow-x:auto;background:var(--bg);border-bottom:1px solid var(--line)}.pills{margin:0}.navh,.sidefoot,.nav .cnt{display:none}.nav{flex-direction:row}.nav a{white-space:nowrap}.detail,.two,.book{grid-template-columns:minmax(0,1fr)}.toc{position:static;flex-direction:row;flex-wrap:wrap}}
+@media(max-width:960px){.side>*,.nav a,.pills>*{flex:none}.nav{gap:4px}.side{gap:12px;scrollbar-width:none}.side::-webkit-scrollbar{display:none}.nav a{padding:6px 12px}.logo{margin-right:0}}
+@media(max-width:640px){.tile .plate{aspect-ratio:16/9}.logo span{display:none}.top{justify-content:stretch}.search{width:100%}.head h1{font-size:clamp(32px,9vw,44px)}}
+@media(max-width:640px){.trio{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding-inline:16px}.trio>div{scroll-snap-align:start}.when{grid-template-columns:minmax(0,1fr);gap:6px}.row{grid-template-columns:minmax(0,1fr)}.head{padding-top:32px}}
+</style>
+</head>
+<body>
+<div class="pat" aria-hidden="true"></div>
+<div class="app">
+<aside class="side">
+<div class="pills"><a class="logo" href="#inicio" aria-label="Nib, home"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 5L14 25L23 5" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 5q3 3.2 6 0q3 3.2 6 0q3 3.2 6 0" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><path d="M11.4 19.2L14 25L16.6 19.2Q14 20.6 11.4 19.2z" fill="var(--ink)"/></svg><span>Nib</span></a></div>
+<nav class="nav" id="nav">
+<a href="#inicio" data-r="inicio"><i style="background:var(--ink)"></i>Home</a>
+<div class="navh">Decide</div>
+<a href="#propuestas" data-r="propuestas"><i style="background:#8B7CFF"></i>Proposals <span class="cnt" id="c-open"></span></a>
+<a href="#decisiones" data-r="decisiones"><i style="background:#2FCF8A"></i>Decisions</a>
+<a href="#rituales" data-r="rituales"><i style="background:#FF7A59"></i>Rituals</a>
+<div class="navh">Learn</div>
+<a href="#handbook" data-r="handbook"><i style="background:#FF9A52"></i>Handbook</a>
+<a href="#recursos" data-r="recursos"><i style="background:#F2C230"></i>Resources <span class="cnt" id="c-res"></span></a>
+<a href="#rutas" data-r="rutas"><i style="background:#4DA3FF"></i>Learning paths</a>
+<a href="#research" data-r="research"><i style="background:#FF6FA8"></i>Research</a>
+<a href="#ai" data-r="ai"><i style="background:#19C6D6"></i>AI at Penpot</a>
+<div class="navh">Build</div>
+<a href="#ds" data-r="ds"><i style="background:#8FD14F"></i>Design system</a>
+<a href="#labs" data-r="labs"><i style="background:#E879F9"></i>Labs</a>
+</nav>
+<p class="sidefoot">Prototype. Proposals, votes and figures are sample data; resources link to real sites.</p>
+</aside>
+<main id="main"></main>
+</div>
+<div class="modal" id="modal"><div class="card" id="mbox"></div></div>
+<script>
+{
+const D=(n)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d};
+const fmt=(d)=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const wd=(d)=>d.toLocaleDateString('en-GB',{weekday:'long'});
+const esc=(s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SC={propuestas:'#8B7CFF',decisiones:'#2FCF8A',handbook:'#FF9A52',recursos:'#F2C230',rutas:'#4DA3FF',research:'#FF6FA8',rituales:'#FF7A59',team:'#22C1B0',ds:'#8FD14F',ai:'#19C6D6',labs:'#E879F9'};
+const TEAM=[
+{n:'Esther',ini:'ES',role:'Product designer',area:'Product'},
+{n:'Ester',ini:'ET',role:'Product designer',area:'Product'},
+{n:'Miryam',ini:'MI',role:'Product designer',area:'Product'},
+{n:'Natacha',ini:'NA',role:'Product designer',area:'Product'},
+{n:'Andy',ini:'AN',role:'Product designer · Product Owner',area:'Product'},
+{n:'Juan',ini:'JU',role:'Product designer',area:'Product'},
+{n:'Clara',ini:'CL',role:'Product designer',area:'Product'},
+{n:'Guillermo',ini:'GU',role:'Product designer',area:'Product'},
+{n:'Elenza',ini:'EL',role:'Comms designer',area:'Comms'},
+{n:'Almu',ini:'AL',role:'Video editor · Comms',area:'Comms'},
+{n:'Toni',ini:'TO',role:'Video editor · Comms',area:'Comms'},
+{n:'Belén',ini:'BE',role:'Developer',area:'Dev'},
+{n:'Alex',ini:'AX',role:'Developer',area:'Dev'},
+{n:'Andrés Moya',ini:'AM',role:'Developer',area:'Dev'},
+{n:'Eva',ini:'EV',role:'Developer',area:'Dev'},
+{n:'Andrey',ini:'AY',role:'Developer',area:'Dev'},
+{n:'Elena Torró',ini:'EN',role:'Developer',area:'Dev'},
+{n:'Juanfran',ini:'JF',role:'Developer',area:'Dev'},
+{n:'Marina',ini:'MR',role:'Developer',area:'Dev'},
+{n:'Maria',ini:'MA',role:'Developer',area:'Dev'},
+{n:'Luis',ini:'LU',role:'Developer',area:'Dev'}
+];
+const TM=Object.fromEntries(TEAM.map(t=>[t.n,t]));
+const av=(n)=>{const t=TM[n]||{ini:'YO',role:'You',area:''};return `<span class="av" title="${esc(n)} · ${esc(t.role)}" style="--ac:${t.area==='Comms'?'#FF6FA8':t.area==='Product'?'#8B7CFF':t.area==='Dev'?'#4DA3FF':'#A3A5AC'}">${esc(t.ini)}</span>`};
+const load=(k,f)=>{try{const v=localStorage.getItem('hub6-'+k);return v?JSON.parse(v):f}catch(e){return f}};
+const save=(k,v)=>{try{localStorage.setItem('hub6-'+k,JSON.stringify(v))}catch(e){}};
+
+const L1='stroke="var(--draw)" stroke-width="1" fill="none"';
+const G={
+rings:(c)=>{let o='';for(let i=0;i<12;i++){const r=24+i*17;o+=`<circle cx="160" cy="214" r="${r}" ${i===5?`stroke="${c}" stroke-width="2" fill="none"`:L1} opacity="${i===5?1:(0.55-i*0.035).toFixed(2)}"/>`}return o},
+dots:(c)=>{let o='';for(let y=0;y<9;y++)for(let x=0;x<15;x++){const d=Math.abs((x-2)-(y*1.4));const on=d<1.2;o+=`<circle cx="${20+x*20}" cy="${20+y*20}" r="${on?3.2:1.4}" fill="${on?c:'var(--draw)'}" opacity="${on?1:.28}"/>`}return o},
+bars:(c)=>{let o='';for(let i=0;i<13;i++){const w=60+Math.round(140*Math.abs(Math.sin(i*0.7+0.4)));o+=`<rect x="${160-w/2}" y="${30+i*11}" width="${w}" height="${i===6?3:1}" rx="1" fill="${i===6?c:'var(--draw)'}" opacity="${i===6?1:.45}"/>`}return o},
+venn:(c)=>`<circle cx="132" cy="88" r="52" fill="${c}" fill-opacity=".2" ${L1} stroke-opacity=".5"/><circle cx="188" cy="88" r="52" fill="${c}" fill-opacity=".2" ${L1} stroke-opacity=".5"/><circle cx="160" cy="134" r="52" fill="${c}" fill-opacity=".2" ${L1} stroke-opacity=".5"/><circle cx="160" cy="104" r="4" fill="var(--draw)"/>`,
+persp:(c)=>{let o='';for(let i=-8;i<=8;i++)o+=`<path d="M160 36L${160+i*44} 200" ${L1} opacity=".32"/>`;let y=48;for(let k=0;k<9;k++){y+=6+k*3.2;o+=`<path d="M0 ${y.toFixed(1)}H320" ${L1} opacity=".32"/>`}o+=`<path d="M160 36L182 200H138z" fill="${c}" opacity=".55"/>`;return o},
+burst:(c)=>{let o='';for(let i=0;i<=24;i++){const t=Math.PI+i*Math.PI/24;const x=160+Math.cos(t)*150,y=196+Math.sin(t)*150;const on=i%6===3;o+=`<path d="M${(160+Math.cos(t)*30).toFixed(1)} ${(196+Math.sin(t)*30).toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}" stroke="${on?c:'var(--draw)'}" stroke-width="${on?2:1}" opacity="${on?1:.4}"/>`}return o+`<circle cx="160" cy="196" r="18" ${L1}/>`},
+steps:(c)=>{let o='';for(let i=0;i<5;i++){const h=28+i*26;o+=`<rect x="${60+i*42}" y="${176-h}" width="34" height="${h}" rx="4" ${i===4?`fill="${c}"`:`${L1} opacity=".6"`}/>`}return o+`<path d="M40 176H280" ${L1} opacity=".5"/>`},
+nodes:(c)=>{const P=[[160,100],[90,60],[230,58],[70,140],[250,142],[160,30],[160,172],[115,105],[205,105]];const E=[[0,7],[0,8],[0,5],[0,6],[7,1],[7,3],[8,2],[8,4],[1,5],[2,5],[3,6],[4,6]];let o='';E.forEach(([a,b],i)=>{const on=i<4;o+=`<path d="M${P[a][0]} ${P[a][1]}L${P[b][0]} ${P[b][1]}" stroke="${on?c:'var(--draw)'}" stroke-width="${on?1.8:1}" opacity="${on?1:.45}"/>`});P.forEach((p,i)=>{o+=`<circle cx="${p[0]}" cy="${p[1]}" r="${i===0?11:5}" ${i===0?`fill="${c}"`:'fill="var(--plate)" stroke="var(--draw)" stroke-width="1"'}/>`});return o},
+waves:(c)=>{let o='';for(let k=0;k<9;k++){let d='';for(let x=0;x<=320;x+=8){const y=40+k*15+Math.sin(x/38+k*0.5)*9;d+=(x?'L':'M')+x+' '+y.toFixed(1)}o+=`<path d="${d}" ${k===4?`stroke="${c}" stroke-width="2" fill="none"`:`${L1} opacity=".4"`}/>`}return o}
+};
+const plate=(g,c,gx)=>`<div class="plate" style="--c:${c};--gx:${gx||'50%'}"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${G[g](c)}</svg></div>`;
+const TRIO={
+propuestas:[['waves','Open a proposal'],['venn','Consult by name'],['rings','Close with a decision']],
+decisiones:[['rings','Decided'],['bars','Written down'],['steps','Archived in the repo']],
+handbook:[['bars','Principles'],['persp','Process'],['steps','Craft']],
+recursos:[['dots','Read'],['venn','Practise'],['waves','Watch']],
+rutas:[['steps','Start'],['persp','Grow'],['burst','Lead']],
+research:[['dots','Benchmark'],['rings','User pains'],['persp','Patterns']],
+rituales:[['burst','Weekly update'],['waves','KUXUI'],['dots','Guest talks']],
+team:[['venn','Product design'],['dots','Comms design'],['bars','Video']],
+ds:[['dots','Foundations'],['bars','App components'],['steps','Contributions']],
+ai:[['nodes','Start where you are'],['dots','Install what works'],['persp','Build the agentic DS']]
+};
+const TAG={propuestas:'Speak now, or forever hold your feedback.',decisiones:'No more “I would have done it differently”.',handbook:'Read it before you ask. Fix it if it’s wrong.',recursos:'Bookmarks are where good intentions go to die. Share them here instead.',rutas:'Nobody is born knowing Penpot. Not even us.',research:'Steal like an artist. Cite like a researcher.',rituales:'Fewer meetings. Better decisions.',team:'Who to thank. And, nicely, who to ask.',ds:'If it’s not in Pencil, it’s a one-off. Make it count.',ai:'Nobody is behind. Some of us just started earlier.',labs:'Steal like Spotify. Ship like Penpot.'};
+const VIS={propuestas:0,decisiones:0,handbook:1,ds:1,recursos:1,rutas:0,research:0,rituales:0,ai:0,changelog:1,labs:0};
+const vis=(k)=>VIS[k]?'<span class="chip" title="Can be published openly, like the rest of Penpot">Public</span>':'<span class="chip" title="Only for the team">Internal</span>';
+const head=(k,n,title,text,act='')=>`<section class="head" style="--c:${SC[k]}"><div class="chips"><span class="chip"><i></i>Section ${n}</span>${vis(k)}</div><h1>${title}</h1><p>${text}</p><p class="tag">${esc(TAG[k])}</p>${act?`<div class="act">${act}</div>`:''}</section>
+${TRIO[k]?`<div class="trio">${TRIO[k].map(([ic,cap],i)=>`<div>${plate(ic,SC[k],['30%','50%','70%'][i])}<p class="cap">${esc(cap)}</p></div>`).join('')}</div>`:''}`;
+
+const P0=[
+{id:13,inf:['Esther','Luis'],t:'Visual format for feature release announcements',st:'open',close:4,labels:['Comms','Release'],author:'Elenza',decide:'Elenza',cons:['Almu','Toni','Andy'],problem:'Each release is announced in a different format, so features look unequal and the comms team rebuilds assets every time.',options:['A static image per feature','A short video per feature','Video for big features, image for the rest'],prop:'Video for big features and a static template for the rest (C).',poll:[1,1,4],cm:[{a:'Toni',t:'For C we need the screens ready a week earlier to record the videos calmly.',r:[{a:'Andy',t:'Works for me as Product Owner: I’ll add it to the release checklist.'}]},{a:'Almu',t:'I can prepare a 20-second video template so every demo has the same pace.',r:[]}]},
+{id:12,inf:['Belén','Luis'],t:'Save dashboard filters per user',st:'open',close:3,labels:['UX','Dashboard'],author:'Esther',decide:'Esther',cons:['Juan','Miryam','Alex'],problem:'Dashboard filters are lost when you reload or come back from a project. It hits teams with many projects hardest.',options:['Keep them in the URL','Keep them in the user profile','Do nothing'],prop:'Store them in the profile (B) and add a shareable link as a follow-up.',poll:[2,5,0],cm:[{a:'Miryam',t:'With B we can’t share a filtered view by link. Could we combine it with A later?',r:[{a:'Juan',t:'Agreed: B now, and the link as a separate improvement.'}]},{a:'Alex',t:'B is a small backend change: we already store other preferences per user, so filters can go there too.',r:[{a:'Andy',t:'Then B for this release, and the shareable link as its own issue.'}]}]},
+{id:11,inf:['Eva','Marina'],t:'Naming colour tokens in the design system',st:'open',close:6,labels:['Design system'],author:'Guillermo',decide:'Guillermo',cons:['Clara','Natacha','Andrés Moya'],problem:'Each team names colours its own way and handoff slows down.',options:['By usage (surface, text, border)','By scale (gray-100…900)','Mixed: scale plus usage aliases'],prop:'Mixed: a scale as the base and semantic aliases on top.',poll:[1,1,4],cm:[{a:'Clara',t:'Mixed, but documenting which aliases components may use.',r:[]},{a:'Andrés Moya',t:'Mixed maps well to code: the scale becomes CSS variables and the aliases become semantic tokens components read.',r:[{a:'Guillermo',t:'Good, that settles the naming in both places at once.'}]}]},
+{id:10,inf:['Juanfran','Andrey'],t:'Order of actions in the layers context menu',st:'open',close:1,labels:['UX','Workspace'],author:'Clara',decide:'Juan',cons:['Miryam','Belén','Ester'],problem:'The most used actions sit at the bottom of the menu, so you scroll through all of it.',options:['Order by frequency of use','Group by type of action','Leave it as it is'],prop:'Group by type and move the most used group to the top.',poll:[2,3,1],cm:[{a:'Ester',t:'Grouping works for me if the groups have dividers, otherwise it reads as one long list.',r:[]},{a:'Belén',t:'Grouping is easy on our side. Ordering by frequency would need usage data we don’t collect today.',r:[]}]},
+{id:9,inf:['Elena Torró','Maria'],t:'Empty states in the dashboard',st:'done',close:-9,labels:['UX','Dashboard'],author:'Miryam',decide:'Miryam',cons:['Esther','Guillermo','Andy'],problem:'A new team sees a blank screen and doesn’t know what to do.',options:['Illustration plus main action','Text only','Suggested templates'],prop:'A short illustration with the main action.',poll:[5,0,2],decision:'Option A: a short illustration and a main action button. Suggested templates will be a separate proposal.',cm:[{a:'Esther',t:'Fine by me, as long as the illustration doesn’t push the button below the fold on small laptops.',r:[]},{a:'Elenza',t:'I can reuse these illustrations in the onboarding emails so they match.',r:[]},{a:'Belén',t:'The empty state component already exists in the design system, so A is mostly content.',r:[]}]},
+{id:8,inf:['Maria','Belén'],t:'Keyboard shortcuts to align objects',st:'done',close:-20,labels:['Workspace','Accessibility'],author:'Andy',decide:'Andy',cons:['Clara','Andrés Moya','Juan'],problem:'Aligning objects is only possible with the mouse.',options:['Alt + arrow keys','Letter shortcuts','No shortcuts'],prop:'Alt + arrows, consistent with other tools.',poll:[4,2,0],decision:'Alt + arrow keys. Documented in the accessibility chapter of the handbook.',cm:[{a:'Andrés Moya',t:'Checked the shortcuts list: Alt + arrows doesn’t clash with anything we ship today.',r:[]},{a:'Clara',t:'Then A, and we add it to the shortcuts panel.',r:[]}]},
+{id:7,inf:['Alex'],t:'Move export to the right panel',st:'closed',close:-34,labels:['Workspace'],author:'Natacha',decide:'Esther',cons:['Miryam','Juan','Guillermo'],problem:'Export is hidden in a menu.',options:['Right panel','Top bar','Leave it as it is'],prop:'Right panel.',poll:[1,1,4],decision:'Declined: research showed the current menu isn’t a problem for most people.',cm:[]}
+];
+let P=load('props',P0);
+let votes=load('votes',{});
+
+const R0=[
+{t:'Laws of UX',ty:'Website',topic:'Psychology',u:'https://lawsofux.com',by:'Miryam',n:6},
+{t:'WCAG 2.2 at a glance',ty:'Guide',topic:'Accessibility',u:'https://www.w3.org/WAI/standards-guidelines/wcag/glance/',by:'Andy',n:5},
+{t:'The A11Y Project checklist',ty:'Guide',topic:'Accessibility',u:'https://www.a11yproject.com/checklist/',by:'Clara',n:4},
+{t:'Inclusive Components',ty:'Website',topic:'Components',u:'https://inclusive-components.design',by:'Guillermo',n:4},
+{t:'Practical Typography',ty:'Book',topic:'Comms',u:'https://practicaltypography.com',by:'Elenza',n:5},
+{t:'School of Motion',ty:'Course',topic:'Video',u:'https://www.schoolofmotion.com',by:'Toni',n:3},
+{t:'Material Design: motion',ty:'Guide',topic:'Video',u:'https://m3.material.io/styles/motion/overview',by:'Almu',n:3},
+{t:'10 usability heuristics (NN/g)',ty:'Article',topic:'Research',u:'https://www.nngroup.com/articles/ten-usability-heuristics/',by:'Natacha',n:5},
+{t:'Every Layout',ty:'Book',topic:'Layout',u:'https://every-layout.dev',by:'Ester',n:3},
+{t:'Design Tokens Community Group',ty:'Website',topic:'Design systems',u:'https://www.designtokens.org',by:'Clara',n:4},
+{t:'Refactoring UI',ty:'Book',topic:'Visual design',u:'https://www.refactoringui.com',by:'Juan',n:3},
+{t:'Penpot documentation',ty:'Guide',topic:'Tooling',u:'https://help.penpot.app',by:'Esther',n:6}
+];
+let R=load('res',R0);
+let recs=load('recs',{});
+const TYP={Website:['dots','#4DA3FF'],Guide:['bars','#2FCF8A'],Book:['steps','#FF9A52'],Course:['persp','#8B7CFF'],Article:['waves','#F2C230'],Talk:['burst','#FF6FA8']};
+
+const CH=[
+{n:'00',t:'Introduction',ph:1,ow:'Esther',body:['This handbook captures how we design at Penpot: principles, process and tools. It ships chapter by chapter, and every change goes through a proposal.','Each chapter has an owner and a version. If something is out of date, open a proposal.'],q:'A handbook that is never finished, and never out of date.'},
+{n:'01',t:'Penpot design principles',ph:1,ow:'Natacha',body:['Open by default: we design for teams that mix design and code, on open standards.','Clarity before novelty: a feature nobody finds doesn’t exist.','We decide in the open: the reasons are written down next to the decision.'],q:'Open by default, clear before new, decided in the open.'},
+{n:'02',t:'How we work and decide',ph:1,ow:'Andy',body:['Decisions that affect more than one discipline are proposed in Proposals, stating who decides, who is consulted and a closing date.','The window fits the decision: 24 hours for a quick one, 3 working days by default, 5 for big changes that touch several teams or are hard to undo. Quick doubts stay in Mattermost. The decider can close early once everyone consulted has answered.','On closing, the decider writes the decision and the reasoning.','To reopen a decision, open a new proposal with information that wasn’t known before.'],q:'If it isn’t written down with a date, it hasn’t been decided.'},
+{n:'03',t:'Research and validation',ph:2,ow:'Miryam'},
+{n:'04',t:'Design system',ph:2,ow:'Clara'},
+{n:'05',t:'Accessibility',ph:2,ow:'Andy'},
+{n:'06',t:'Communication and brand',ph:2,ow:'Elenza',comms:1},
+{n:'07',t:'Handoff to development',ph:3,ow:'Guillermo'},
+{n:'08',t:'Video and product demos',ph:3,ow:'Almu and Toni',comms:1},
+{n:'09',t:'Design onboarding',ph:3,ow:'Ester'}
+];
+let chap=0;
+
+const RU={
+nuevo:{t:'New product designer',s:['Read handbook chapters 00 to 02','Go through the Penpot documentation','Review the last 5 closed decisions','Comment on an open proposal','Introduce yourself at the Thursday weekly update']},
+sistemas:{t:'Senior growing into systems',s:['Read the colour token naming proposal','Review the Design Tokens Community Group','Read Inclusive Components','Lead a proposal about components','Write a section of chapter 04']},
+comms:{t:'Comms: telling product stories',s:['Read chapter 06: communication and brand','Follow the release announcement proposal','Pair with Almu or Toni on one feature demo','Review Practical Typography','Prepare the assets for one release']},
+dev:{t:'Developer learning design',s:['Read chapter 02: how we decide','Laws of UX: the first 10 laws','The 10 NN/g heuristics','Join a KUXUI session','Review a handoff together with design']}
+};
+let route='nuevo';
+let steps=load('steps',{});
+
+const BH=[
+{t:'Nested variant properties',q:'How do other tools let a card change the variants of the button inside it, and what do users hate about it?',st:'Done',ow:'Guillermo',u:'#research-nested'},
+{t:'Design tokens',q:'How do other tools name, group and export tokens?',st:'Done',ow:'Clara'},
+{t:'Components and variants',q:'How are variants created and swapped, and where do people get stuck?',st:'In progress',ow:'Guillermo'},
+{t:'Flex layout and grid',q:'What do users complain about most when building responsive layouts?',st:'In progress',ow:'Ester'},
+{t:'Prototyping and interactions',q:'Which interactions do teams prototype most, and which do they give up on?',st:'To do',ow:'Miryam'},
+{t:'Feature demo videos',q:'How do other design tools announce features: length, format, channels?',st:'In progress',ow:'Almu',comms:1}
+];
+const PT=[{t:'Empty states',good:3,bad:1},{t:'Dense tables',good:2,bad:2},{t:'Onboarding',good:4,bad:0},{t:'Long forms',good:1,bad:3}];
+
+const nextDow=(dow)=>{const d=D(0);d.setDate(d.getDate()+((dow-d.getDay()+7)%7));return d};
+
+const dotc={open:'#8B7CFF',soon:'#FF7A59',done:'#2FCF8A',closed:'#A3A5AC',Comms:'#FF6FA8'};
+const lab=(l,c)=>`<span class="lab"><i style="background:${c||dotc[l]||'var(--soft)'}"></i>${esc(l)}</span>`;
+const status=(p)=>{if(p.st==='done')return lab('Decided',dotc.done);if(p.st==='closed')return lab('Declined',dotc.closed);const d=p.close;return d<=2?lab(`Closes ${d<=0?'today':d===1?'tomorrow':'in '+d+' days'}`,dotc.soon):lab('In discussion',dotc.open)};
+const ccount=(p)=>p.cm.reduce((s,m)=>s+1+(m.r||[]).length,0);
+const prow=(p)=>`<a class="row" href="#p${p.id}"><div><h3>${esc(p.t)} <span class="muted" style="font-weight:400">#${p.id}</span></h3><div class="meta">${status(p)}${p.labels.map(l=>lab(l)).join('')}<span>Decides ${esc(p.decide)}</span></div></div><div class="right"><span class="muted" style="font-size:13px;white-space:nowrap">${ccount(p)} comment${ccount(p)===1?'':'s'}</span><span class="avs">${p.cons.map(av).join('')}</span></div></a>`;
+
+let filt='open',q='';
+const V={};
+V.inicio=()=>{
+const open=P.filter(p=>p.st==='open').sort((a,b)=>a.close-b.close);
+const res=[...R].sort((a,b)=>(b.n+(recs[b.t]?1:0))-(a.n+(recs[a.t]?1:0)))[0];
+const thu=nextDow(4);
+const tiles=[['propuestas','venn','Proposals',`${open.length} open, the next closes ${open[0]?fmt(D(open[0].close)):'soon'}`],['decisiones','rings','Decisions',`${P.filter(p=>p.st!=='open').length} closed, each with its reasoning`],['ds','waves','Design system','Pencil: Foundations and App'],['handbook','bars','Handbook',`${CH.filter(c=>c.body).length} of ${CH.length} chapters published`],['recursos','dots','Resources',`${R.length} courses, guides and books`],['rutas','steps','Learning paths','Where to start, by profile'],['research','persp','Research','What we learn before we design'],['rituales','burst','Rituals',`Weekly update, ${wd(thu)} ${fmt(thu)}`],['ai','nodes','AI at Penpot','Start at your level, install what works']];
+return `<section class="head" style="padding-top:72px"><div class="chips"><span class="chip">Nib</span><span class="chip">Design and comms team</span><span class="chip">v0.1</span></div><h1>Design better,<br>design together.</h1><p>Proposals with a closing date, decisions written down, and everything the team learns, in one place. The work itself happens on GitHub.</p><div class="act"><a class="btn pri" href="#propuestas">See proposals ↗</a><a class="btn" href="#handbook">Read the handbook</a></div></section>
+<div class="grid g3">${tiles.map(([k,ic,t,d],i)=>`<a class="tile" href="#${k}">${plate(ic,SC[k],['35%','50%','65%','50%'][i%4])}<h3>${t}</h3><p>${esc(d)}</p></a>`).join('')}</div>
+<div class="two" style="grid-template-columns:minmax(0,1fr);margin-top:56px"><div class="box" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px"><div><p class="chip" style="display:inline-flex">Public</p><p style="margin-top:10px">Handbook, Design system and Resources can be read by anyone, like the rest of Penpot.</p></div><div><p class="chip" style="display:inline-flex">Internal</p><p style="margin-top:10px">Proposals, Decisions, Research, Learning paths, Rituals and AI stay with the team, in the private repo.</p></div></div></div>
+<div class="two"><div><div class="sec-t"><h2>Closing soon</h2><a href="#propuestas" class="muted" style="font-size:14px">All proposals</a></div><div class="rows">${open.slice(0,3).map(prow).join('')||'<p class="empty">No open proposals.</p>'}</div></div>
+<div><div class="sec-t"><h2>This week</h2></div><div class="box digest"><p class="muted" style="font-size:13px;margin-bottom:10px">Posted in Mattermost every Monday</p><p>${open.filter(p=>p.close<=5).length} proposals close this week</p>${open.filter(p=>p.close<=5).map(p=>`<p class="muted">#${p.id} ${esc(p.t)} · ${fmt(D(p.close))}</p>`).join('')}<p style="margin-top:12px">Weekly update · ${wd(thu)} 12:30</p><p style="margin-top:12px">Resource · <a href="${esc(res.u)}" target="_blank" rel="noopener">${esc(res.t)}</a></p></div></div></div>`};
+
+V.propuestas=()=>{
+let l=P.filter(p=>filt==='all'||(filt==='open'?p.st==='open':p.st!=='open'));
+if(q)l=l.filter(p=>(p.t+p.labels.join(' ')+p.problem).toLowerCase().includes(q));
+l.sort((a,b)=>a.st==='open'&&b.st==='open'?a.close-b.close:b.close-a.close);
+return head('propuestas','01','Proposals','Every proposal says who decides, who is consulted and when it closes. They live as GitHub Discussions in penpot/rfcs; this page reads them from there.','<button class="btn pri" id="newp">New proposal</button>')+
+`<div class="col"><div class="tabs">${[['open','Open'],['closed','Closed'],['all','All']].map(([k,t])=>`<button class="tab ${filt===k?'on':''}" data-f="${k}">${t}</button>`).join('')}</div>
+<div class="rows">${l.map(prow).join('')||'<p class="empty">Nothing here with that filter.</p>'}</div></div>`};
+
+V.p=(id)=>{
+const p=P.find(x=>x.id===id);if(!p)return '<p class="empty">That proposal doesn’t exist.</p>';
+const mv=votes[p.id];const pol=p.poll.map((v,i)=>v+(mv===i?1:0));const tv=pol.reduce((a,b)=>a+b,0)||1;
+const L='ABC';
+return `<section class="head" style="--c:${SC.propuestas};padding-bottom:32px"><div class="chips"><a class="chip" href="#propuestas" style="text-decoration:none">« Proposals</a><span class="chip">#${p.id}</span>${status(p)}</div><h1 style="font-size:clamp(32px,4vw,48px)">${esc(p.t)}</h1><p>GitHub Discussion in penpot/rfcs · opened by ${esc(p.author)}</p></section>
+<div class="detail" style="--c:${SC.propuestas}"><div>
+${p.decision?`<div class="quote" style="background:color-mix(in srgb,#2FCF8A 14%,var(--plate))"><p class="muted" style="font-size:13px;margin-bottom:8px">${p.st==='done'?'Decided':'Declined'} by ${esc(p.decide)}</p><p class="big">“${esc(p.decision)}”</p></div>`:''}
+<div class="blk" style="padding-top:0"><h4>Problem</h4><p>${esc(p.problem)}</p></div>
+<div class="blk"><h4>Options</h4>${p.options.map((o,i)=>`<p>${L[i]}. ${esc(o)}</p>`).join('')}</div>
+<div class="blk"><h4>Proposal</h4><p>${esc(p.prop)}</p></div>
+<h3 style="margin:32px 0 4px">${ccount(p)} comment${ccount(p)===1?'':'s'}</h3>
+${p.cm.map(m=>`<div class="cm">${av(m.a)}<div class="body"><p>${esc(m.a)} <span class="muted" style="font-size:13px">· ${esc((TM[m.a]||{role:'You'}).role)}</span></p><p style="margin-top:2px">${esc(m.t)}</p>${(m.r||[]).map(r=>`<div class="cm reply">${av(r.a)}<div class="body"><p>${esc(r.a)} <span class="muted" style="font-size:13px">· ${esc((TM[r.a]||{role:'You'}).role)}</span></p><p style="margin-top:2px">${esc(r.t)}</p></div></div>`).join('')}</div></div>`).join('')}
+${p.st==='open'?`<form id="cform" style="margin-top:16px"><label for="ctext" style="margin-top:0">Your view</label><textarea id="ctext" placeholder="If you disagree, say why and suggest an alternative."></textarea><div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn pri" type="submit">Comment</button></div></form>`:'<p class="muted" style="margin-top:16px">This proposal is closed. To reopen it, open a new one with new information.</p>'}
+</div>
+<div class="box">
+<p class="side-k">Decides</p><p style="display:flex;gap:8px;align-items:center;margin-top:8px">${av(p.decide)}${esc(p.decide)}</p>
+<p class="side-k">Consulted</p><div style="margin-top:8px;display:flex;flex-direction:column;gap:8px">${p.cons.map(c=>`<p style="display:flex;gap:8px;align-items:center">${av(c)}${esc(c)}</p>`).join('')}</div>
+<p class="side-k">Informed</p><div style="margin-top:8px;display:flex;flex-direction:column;gap:8px">${(p.inf||[]).map(c=>`<p style="display:flex;gap:8px;align-items:center">${av(c)}${esc(c)}</p>`).join('')||'<p class="muted" style="font-size:13px">Nobody yet</p>'}</div><p class="muted" style="font-size:12px;margin-top:6px">No vote; notified in Mattermost when it closes.</p>
+<p class="side-k">${p.st==='open'?'Closes':'Closed'}</p><p style="margin-top:6px">${fmt(D(p.close))}</p>
+<p class="side-k">Poll · ${tv} votes</p>
+${pol.map((v,i)=>`<button class="vote ${mv===i?'me':''}" data-v="${i}" ${p.st!=='open'?'disabled':''}><span>${L[i]}. ${esc(p.options[i])}</span><span style="text-align:right;color:var(--mute)">${v}</span><span class="bar"><i style="width:${v/tv*100}%"></i></span></button>`).join('')}
+${p.st==='open'?`<button class="btn pri" id="decide" style="width:100%;margin-top:20px;justify-content:center">Close with a decision</button>`:''}
+</div></div>`};
+
+V.decisiones=()=>{const l=P.filter(p=>p.st!=='open').sort((a,b)=>b.close-a.close);
+return head('decisiones','02','Decisions','What was decided, by whom and why. Designers and developers weigh in from the same GitHub discussion; each decision stays linked to it and is archived in /decisions in the repo.')+
+`<div class="scroll"><table><thead><tr><th>No.</th><th>Decision</th><th>Decided by</th><th>Weighed in</th><th>Date</th><th>Status</th></tr></thead><tbody>${l.map(p=>`<tr style="cursor:pointer" data-go="p${p.id}"><td class="muted">#${p.id}</td><td><p>${esc(p.t)}</p><p class="muted" style="font-size:13px;margin-top:4px">${esc(p.decision||'')}</p></td><td style="white-space:nowrap">${esc(p.decide)}</td><td>${(()=>{const w=[...new Set(p.cm.flatMap(m=>[m.a,...(m.r||[]).map(r=>r.a)]))];if(!w.length)return '<span class="muted">No comments</span>';const ar=[...new Set(w.map(n=>(TM[n]||{area:'You'}).area))].map(a=>({Product:'design',Comms:'comms',Dev:'dev'}[a]||'')).filter(Boolean);return `<span class="avs">${w.map(av).join('')}</span><p class="muted" style="font-size:12.5px;margin-top:4px">${w.length} ${w.length===1?'person':'people'} · ${ar.join(', ')}</p>`})()}</td><td style="white-space:nowrap">${fmt(D(p.close))}</td><td>${status(p)}</td></tr>`).join('')}</tbody></table></div>`};
+
+V.handbook=()=>{const c=CH[chap];
+return head('handbook','03','Team handbook',`How we design at Penpot, written a chapter at a time. Version 0.1: ${CH.filter(x=>x.body).length} of ${CH.length} chapters published, the rest arrive in three phases.`)+
+`<div class="book"><div class="toc">${CH.map((x,i)=>`<button class="${i===chap?'on':''}" data-c="${i}">${x.n}. ${esc(x.t)}</button>`).join('')}</div>
+<div class="reader fade"><div class="chips" style="justify-content:flex-start"><span class="chip" style="--c:${SC.handbook}"><i></i>Chapter ${c.n}</span>${c.body?'<span class="chip">Published</span>':`<span class="chip">Phase ${c.ph}</span>`}${c.comms?'<span class="chip" style="--c:#FF6FA8"><i></i>Comms</span>':''}</div><h2>${esc(c.t)}</h2>
+${c.q?`<div class="quote"><p class="big">“${esc(c.q)}”</p><p class="muted" style="font-size:13px;margin-top:10px">${esc(c.ow)}, chapter owner</p></div>`:''}
+${c.body?c.body.map(b=>`<p>${esc(b)}</p>`).join(''):`<div class="quote"><p class="big">Coming in phase ${c.ph}.</p><p class="muted" style="margin-top:10px">Want to write a section? Open a proposal and coordinate with ${esc(c.ow)}.</p></div>`}</div></div>`};
+
+let rt='All',rq='';
+V.recursos=()=>{const types=['All',...new Set(R.map(r=>r.ty))];
+let l=R.filter(r=>(rt==='All'||r.ty===rt)&&(!rq||(r.t+r.topic).toLowerCase().includes(rq)));
+l=[...l].sort((a,b)=>(b.n+(recs[b.t]?1:0))-(a.n+(recs[a.t]?1:0)));
+return head('recursos','05','Resources','Courses, guides, books and sites the team recommends, for product and for comms.','<button class="btn pri" id="newr">Add resource</button>')+
+`<div class="tabs" style="justify-content:center">${types.map(t=>`<button class="tab ${rt===t?'on':''}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+<div class="grid" style="margin-top:24px">${l.map((r,i)=>{const [ic,c]=TYP[r.ty]||TYP.Website;return `<div class="res">${plate(ic,c,['35%','50%','65%'][i%3])}<h3>${esc(r.t)}</h3><p class="ty">${esc(r.ty)} · ${esc(r.topic)} · shared by ${esc(r.by)}</p><div class="foot"><a href="${esc(r.u)}" target="_blank" rel="noopener" style="font-size:14px">Open ↗</a><button class="rec ${recs[r.t]?'me':''}" data-rec="${esc(r.t)}">Recommend · ${r.n+(recs[r.t]?1:0)}</button></div></div>`}).join('')||'<p class="empty">No results.</p>'}</div>`};
+
+V.rutas=()=>{const r=RU[route];const st=steps[route]||[];const done=st.filter(Boolean).length;
+return head('rutas','06','Learning paths','What to do first, by profile. Your progress is saved in this browser.')+
+`<div class="col" style="--c:${SC.rutas}"><div class="tabs">${Object.entries(RU).map(([k,v])=>`<button class="tab ${route===k?'on':''}" data-ru="${k}">${esc(v.t)}</button>`).join('')}</div>
+<div class="sec-t" style="margin-top:12px"><h2>${esc(r.t)}</h2><span class="muted" style="font-size:13px">${done} of ${r.s.length} done</span></div><div class="bar" style="margin-bottom:8px"><i style="width:${done/r.s.length*100}%"></i></div>
+<div>${r.s.map((s,i)=>`<label class="step ${st[i]?'ok':''}"><input type="checkbox" id="st-${route}-${i}" data-s="${i}" ${st[i]?'checked':''}><span class="t">${esc(s)}</span></label>`).join('')}</div></div>`};
+
+V.research=()=>head('research','07','Research','Other tools already made the mistakes. We just take notes.')+
+`<div class="col"><div class="sec-t"><h2>Research by feature</h2></div><p class="muted" style="margin:-6px 0 14px">One page per topic: how Figma, Sketch and Framer solve it, user pains from forums, and open questions for Penpot.</p>
+<div class="rows">${BH.map(b=>`<div class="row"><div><h3>${esc(b.t)}</h3><p class="muted" style="font-size:14px;margin-top:4px">${esc(b.q)}</p><div class="meta"><span>Owner ${esc(b.ow)}</span>${b.comms?lab('Comms'):''}${b.u?`<a href="${esc(b.u)}" style="color:var(--ink)">Read the research</a>`:''}</div></div><div class="right">${lab(b.st,b.st==='Done'?dotc.done:b.st==='In progress'?dotc.open:dotc.closed)}</div></div>`).join('')}</div>
+<h2 class="sub">Pattern library</h2><p class="muted" style="margin:-6px 0 16px">Screenshots of UI we think is well or badly solved, collected by pattern, so a new design doesn’t start from zero.</p></div>
+<div class="grid">${PT.map(p=>`<div><div class="sw"><div style="--c:#2FCF8A"><span style="position:relative">Done well · ${p.good}</span></div><div><span style="position:relative">To improve · ${p.bad}</span></div></div><h3 style="margin-top:12px;font-size:16px">${esc(p.t)}</h3></div>`).join('')}</div>`;
+
+const RN={
+tools:[
+{t:'Figma',s:'Expose nested instances, since 2022',how:'On the main component, “Expose properties from › Nested instances” opens a checklist of nested copies. Checked ones show all their properties on every copy; hovering one highlights it on the canvas.',good:'The author decides; canvas highlight; hidden copies hide their properties.',bad:'All or nothing per copy, reversed order, lost after a swap and on multi-selection.',take:'Copy the author control and the highlight. Fix order, swap and multi-selection.'},
+{t:'Sketch',s:'Nested overrides since 2016',how:'Every override of every nested Symbol is on by default. The author unchecks the ones that shouldn’t change in the component settings.',good:'Single-property control, the thing Figma users ask for most.',bad:'Everything on by default: long, hard-to-read override lists.',take:'Single properties are possible. Start with nothing shown.'},
+{t:'Webflow',s:'Connect nested props to the parent',how:'Inside the parent, the author connects a nested property to a new property of the parent. The copy sets it as one of its own.',good:'Reads like code props; the parent names its own API.',bad:'Every property is wired by hand.',take:'Good model for a later “connect to parent” story.'},
+{t:'Framer',s:'Component variables',how:'The author turns chosen properties into variables that show on every instance. We couldn’t confirm in the docs how nested variables reach the parent.',good:'Only what the author exposes is editable.',bad:'Not verified for nested variants.',take:'Supports “the author defines the public properties”.'}
+],
+pains:[
+{i:'High',t:'All or nothing',w:'Expose the Button to change its label, and size, state and hover come along too.',v:'389 replies · 21,391 views · open since 2022',u:'https://forum.figma.com/suggest-a-feature-11/expose-hide-nested-instances-at-component-property-level-24776/index36.html'},
+{i:'High',t:'Gone on multi-selection',w:'Select six cards to set their buttons to Secondary and the nested properties vanish.',v:'105 replies · 5,637 views · since 2022',u:'https://forum.figma.com/t/nested-property-hidden-with-multiple-selection/31597?page=4'},
+{i:'Medium',t:'Reversed order',w:'Groups show in reverse layer order and can’t be reordered.',v:'67 replies · 6,147 views',u:'https://forum.figma.com/suggest-a-feature-11/change-the-order-of-exposed-nested-instances-23294/index7.html'},
+{i:'Medium',t:'Hard to find',w:'In UI3 nested groups start collapsed and the “+” only shows on hover.',v:'13 replies · 3,588 views',u:'https://forum.figma.com/t/nested-instances-are-hidden-by-default-in-ui3/77259'},
+{i:'Medium',t:'Parent variant switch resets changes',w:'Switch a card deep in the tree and changed labels and icons go back to the main’s values.',v:'2 replies · 124 views, but it loses work',u:'https://forum.figma.com/report-a-problem-6/nested-instance-do-not-keep-values-if-i-change-variant-on-a-parent-48407'},
+{i:'Low',t:'Swap hides the group',w:'Swap the nested Button and its properties disappear from the card.',v:'2 replies · 821 views',u:'https://forum.figma.com/t/expose-nested-instances-lost-if-you-swap-the-nested-instance/54180'}
+],
+prop:['The author chooses which nested copies show, on the main component. Nothing is shown by default.','Groups follow the Layers panel order, top to bottom, and can collapse.','Changes on a nested copy survive a parent variant switch when the copy exists in the new variant.','After a swap, the group shows the new component’s properties.','Leave room to choose single properties later, stored by property name.'],
+open:['Do single properties enter the first story or the next one?','Can the card’s author remove a level the button already shows (card › button › icon)?','Does Penpot keep nested changes on a variant switch today? To confirm with development.','Multi-selection stays in its own issue, #7435.']
+};
+const ic={High:'#FF7A59',Medium:'#F2C230',Low:'#A3A5AC'};
+V['research-nested']=()=>`<section class="head" style="--c:${SC.research}"><div class="chips"><a class="chip" href="#research" style="text-decoration:none">« Research</a><span class="chip"><i></i>Nested variant properties</span><span class="chip">#11738</span></div><h1>Change the button<br>from the card</h1><p>How other tools let a copy change the variants of the components inside it, and what their users keep asking for. A first pass to discuss, not the final research.</p><p class="tag">Owner Guillermo · Sources: official docs and the Figma forum, December 2026</p></section>
+<div class="col" style="max-width:980px;--c:${SC.research}">
+<div class="sec-t"><h2>In one minute</h2></div>
+<div class="nums"><div class="num"><b>389</b><p>replies asking Figma to expose single properties, not whole copies</p></div><div class="num"><b>105</b><p>replies asking to keep nested properties with several copies selected</p></div><div class="num"><b>67</b><p>replies asking to control the order of nested groups</p></div></div>
+<p class="muted" style="font-size:13.5px;margin-bottom:56px">The feature exists in Figma since 2022. What users ask for is more control, not the feature itself.</p>
+<div class="sec-t"><h2>How others do it</h2></div>
+<div class="tools">${RN.tools.map(x=>`<div class="tool"><h3>${esc(x.t)}</h3><p class="muted" style="font-size:12.5px">${esc(x.s)}</p><h4>How it works</h4><p>${esc(x.how)}</p><h4>What works</h4><p>${esc(x.good)}</p><h4>What fails</h4><p>${esc(x.bad)}</p><h4>For Penpot</h4><p>${esc(x.take)}</p></div>`).join('')}</div>
+<h2 class="sub">What users ask for</h2><p class="muted" style="margin:-6px 0 14px;font-size:14px">Each request shows the tool it comes from. Volume counted from each thread page.</p>
+<div class="rows">${RN.pains.map(x=>`<div class="row"><div><h3>${esc(x.t)}</h3><p class="muted" style="font-size:14px;margin-top:4px">${esc(x.w)}</p><div class="meta">${lab(x.tool||'Figma','#14151A')}<span>${esc(x.v)}</span><a href="${esc(x.u)}" target="_blank" rel="noopener" style="color:var(--ink)">Thread ↗</a></div></div><div class="right">${lab(x.i,ic[x.i])}</div></div>`).join('')}</div>
+<h2 class="sub">What we’d do in Penpot</h2><div class="quote"><ol style="margin:0;padding-left:20px;display:grid;gap:8px">${RN.prop.map(p=>`<li>${esc(p)}</li>`).join('')}</ol></div>
+<h2 class="sub" style="margin-top:32px">Still open</h2><div class="rows">${RN.open.map(o=>`<div class="row"><p>${esc(o)}</p></div>`).join('')}</div>
+</div>`;
+const DSF=[['Color','Surfaces, text, accents and states, for the dark and light themes.'],['Typography','Type scale and styles used across the app.'],['Spacing','The spacing steps used in panels, menus and modals.'],['Radius and borders','Corner radius and stroke widths.'],['Icons','The app icon set, one size grid.'],['Elevation','Shadows and overlays for menus, modals and toasts.']];
+const DSA=['Buttons','Inputs and text areas','Selects and dropdowns','Menus and context menus','Tabs and segmented controls','Toggles, checkboxes and radios','Panels and sections','Modals and dialogs','Toasts and notifications','Tooltips'];
+V.ds=()=>head('ds','04','Design system','Pencil is the design system Penpot is built with: Foundations holds the decisions, App holds the components. Both live as shared libraries in Penpot; this page is the map.','<a class="btn pri" href="https://penpot.app/penpothub/libraries-templates/penpot-design-system" target="_blank" rel="noopener">Open Pencil ↗</a><a class="btn" href="#ai-ds">Agentic design system</a><a class="btn" href="#propuestas">Propose a change</a>')+
+`<div class="col" style="max-width:980px;--c:${SC.ds}">
+<div class="tools" style="margin-bottom:56px">
+<div class="tool"><p class="muted" style="font-size:12.5px">Library 1</p><h3 style="font-size:24px;margin-top:4px">Foundations</h3><p style="margin-top:8px">The decisions everything else is built on: color, type, spacing, radius, icons and elevation, ready to become design tokens.</p><p class="muted" style="font-size:13px;margin-top:14px">${DSF.length} groups</p></div>
+<div class="tool"><p class="muted" style="font-size:12.5px">Library 2</p><h3 style="font-size:24px;margin-top:4px">App</h3><p style="margin-top:8px">The components of the Penpot app itself, from buttons to modals, built on Foundations and used in every product file.</p><p class="muted" style="font-size:13px;margin-top:14px">${DSA.length} component groups</p></div>
+</div>
+<div class="box" style="margin-bottom:56px;padding:28px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap"><div><p style="display:flex;gap:8px;align-items:center">${lab('Concept · high effort','#FF7A59')}<span class="muted" style="font-size:12px">sample data</span></p><h3 style="font-size:22px;margin-top:10px">Pencil health</h3><p class="muted" style="margin-top:4px;max-width:560px">Every week an agent checks each component and writes the result here. At a glance: what is finished and what needs love.</p></div><a class="btn" href="#ds-health">See all checks →</a></div>
+<div style="display:flex;gap:28px;flex-wrap:wrap;margin:24px 0 18px">${(()=>{const t=PH.reduce((a,[n,r])=>a+r.filter(Boolean).length,0),T=PH.length*5,full=PH.filter(([n,r])=>r.every(Boolean)).length;return [[t+' / '+T,'checks pass'],[full+' of '+PH.length,'components at 5 / 5'],[PH.filter(([n,r])=>r.filter(Boolean).length<=2).length,'need attention']].map(([v,l])=>`<div><div style="font-size:30px;font-weight:600;letter-spacing:-.02em">${v}</div><div class="muted" style="font-size:13px">${l}</div></div>`).join('')})()}</div>
+<div class="scroll"><table class="phx"><thead><tr><th>Component</th>${['Description','Tokens','Accessibility','Storybook','Code in sync'].map((c,i)=>`<th title="${PHC[i]}" style="text-align:center;font-weight:500">${c}</th>`).join('')}<th style="text-align:right">Score</th></tr></thead><tbody>${[...PH].sort((x,y)=>x[1].filter(Boolean).length-y[1].filter(Boolean).length).map(([n,r])=>{const k=r.filter(Boolean).length,col=k===5?'#1F8A57':k>=3?'#C98A12':'#C83E22';return `<tr><td>${n==='Button'?'<a href="#ds-button">Button</a>':esc(n)}</td>${r.map(v=>`<td style="text-align:center"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${v?'#2FB872':'transparent'};border:1.5px solid ${v?'#2FB872':'#D9D6D0'}"></span></td>`).join('')}<td style="text-align:right;white-space:nowrap"><span style="display:inline-block;width:56px;height:6px;border-radius:3px;background:#EEECE8;vertical-align:middle;margin-right:8px;overflow:hidden"><span style="display:block;height:100%;width:${k*20}%;background:${col}"></span></span><b style="color:${col}">${k}/5</b></td></tr>`}).join('')}</tbody></table></div>
+</div>
+<div class="sec-t"><h2>Foundations</h2></div>
+<div class="grid g3">${DSF.map(([t,d],i)=>`<div>${plate(['dots','bars','steps','rings','persp','waves'][i],SC.ds,['35%','50%','65%'][i%3])}<h3 style="margin-top:12px;font-size:16px">${esc(t)}</h3><p class="muted" style="font-size:13.5px">${esc(d)}</p></div>`).join('')}</div>
+<h2 class="sub">App components</h2>
+<div class="rows">${DSA.map(a=>a==='Buttons'?`<a class="row" href="#ds-button"><h3 style="font-weight:400">${esc(a)}</h3><span style="font-size:13px">${lab('Stable','#2FCF8A')} &nbsp;Example page →</span></a>`:`<div class="row"><h3 style="font-weight:400">${esc(a)}</h3><span class="muted" style="font-size:13px">App library</span></div>`).join('')}</div>
+<h2 class="sub">When something goes into Pencil</h2>
+<p class="muted" style="margin:-6px 0 14px;font-size:14px">A proposal for a new component or pattern has to meet these. If it doesn’t yet, it stays a one-off until it does.</p>
+<div class="tools" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[['Useful','It’s needed in at least two features, or users asked for it.'],['Unique','It doesn’t repeat something Pencil already has; a new variant is checked first.'],['Consistent','It’s built on Foundations: tokens for color, type, spacing and radius.'],['Accessible','It works with the keyboard, has visible focus and passes contrast.'],['Documented','It has a short description and usage rules a person and an agent can read.'],['Coded','It exists in ui/ds, or development agrees to build it.']].map(c=>`<div class="tool ds-k"><h3 style="font-size:16px">${c[0]}</h3><p class="muted" style="margin-top:6px">${c[1]}</p></div>`).join('')}</div>
+<h2 class="sub">How Pencil changes</h2>
+<div class="quote"><ol style="margin:0;padding-left:20px;display:grid;gap:8px"><li>Open a proposal with the area “Design system”: what’s missing or wrong, with an example screen.</li><li>Foundations changes need the design system owner; App changes need the owner of that area.</li><li>Once decided, the change is made in the library and published. Files get it when they accept the library update.</li><li>The decision is linked from the handbook, chapter 04.</li></ol></div>
+<p class="muted" style="font-size:13px;margin-top:16px">Groups and components listed here are a first map to check against the real libraries.</p>
+</div>`;
+let sbState='default';
+const BTN={
+gh:{issues:[['#13402','Ghost button focus ring is hard to see on dark panels','opened 6 days ago'],['#13377','Destructive button needs a loading state','opened 3 weeks ago']],prs:[['#13455','Add loading state to ds/button','merged 2 days ago'],['#13391','Button: align icon gap with spacing tokens','merged last month']],disc:[['#11','Naming colour tokens in the design system','in discussion','#p11']]},
+log:[['Dec 2026','Loading state added (#13455)'],['Nov 2026','Icon gap uses spacing tokens (#13391)'],['Sep 2026','Destructive variant added']]
+};
+V['ds-button']=()=>{const v=['primary','secondary','ghost','destructive'];const st=sbState;
+return `<section class="head" style="--c:${SC.ds};padding-bottom:32px"><div class="chips"><a class="chip" href="#ds" style="text-decoration:none">« Design system</a><span class="chip"><i></i>App</span>${lab('Stable','#2FCF8A')}</div><h1>Button</h1><p>Triggers an action: save, create, confirm. One primary button per view; the rest are secondary or ghost.</p><div class="act"><button class="btn pri" id="ds-prop">Propose a change</button><a class="btn" href="https://github.com/penpot/penpot/issues/new/choose" target="_blank" rel="noopener">Report a bug ↗</a><a class="btn" href="https://penpot.app/penpothub/libraries-templates/penpot-design-system" target="_blank" rel="noopener">Open in Penpot ↗</a></div></section>
+<div class="col" style="max-width:980px;--c:${SC.ds}">
+<div class="meta4"><div class="ds-k"><p>Status</p><p>Stable · in production</p></div><div class="ds-k"><p>Owner</p><p style="display:flex;gap:8px;align-items:center">${av('Clara')}Clara</p></div><div class="ds-k"><p>In the library</p><p>App › Buttons</p></div><div class="ds-k"><p>Health</p><p><a href="#ds-health">5 / 5 checks</a></p></div><div class="ds-k"><p>In code</p><p><a href="https://github.com/penpot/penpot/tree/develop/frontend/src/app/main/ui/ds" target="_blank" rel="noopener">ui/ds ↗</a></p></div></div>
+<div class="sec-t"><h2>Preview</h2><span class="muted" style="font-size:13px">From Storybook</span></div>
+<div class="sb"><div class="sb-bar"><span>State</span>${['default','hover','disabled'].map(x=>`<button class="${st===x?'on':''}" data-sb="${x}">${x[0].toUpperCase()+x.slice(1)}</button>`).join('')}<span style="margin-left:auto">Storybook › Buttons › Button</span></div>
+<div class="sb-stage">${v.map(k=>`<button class="pb ${k} ${st==='hover'?'s-hover':''}" ${st==='disabled'?'disabled':''}>${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div></div>
+<p class="muted" style="font-size:13px;margin-bottom:56px">Approximate preview drawn for this prototype. In the real hub this is the live Storybook story, embedded and always in sync with the code.</p>
+<div class="sec-t"><h2>From GitHub</h2><span class="muted" style="font-size:13px">Updated by GitHub Actions · sample data</span></div>
+<div class="gh"><div><h4>Open issues · ${BTN.gh.issues.length}</h4>${BTN.gh.issues.map(i=>`<a href="https://github.com/penpot/penpot/issues" target="_blank" rel="noopener">${esc(i[0])} ${esc(i[1])}<span>${esc(i[2])}</span></a>`).join('')}</div>
+<div><h4>Recent pull requests</h4>${BTN.gh.prs.map(i=>`<a href="https://github.com/penpot/penpot/pulls" target="_blank" rel="noopener">${esc(i[0])} ${esc(i[1])}<span>${esc(i[2])}</span></a>`).join('')}</div>
+<div><h4>Related proposals</h4>${BTN.gh.disc.map(i=>`<a href="${i[3]}">${esc(i[0])} ${esc(i[1])}<span>${esc(i[2])}</span></a>`).join('')}</div></div>
+<h2 class="sub">How to use it</h2>
+<div class="dodont"><div style="--c:#2FCF8A"><h3>Do</h3><ul style="padding-left:18px;margin:6px 0 0"><li>Use one primary button per view, for the main action.</li><li>Write the action as a verb: “Create project”, not “OK”.</li><li>Use destructive only when something is deleted.</li></ul></div><div style="--c:#FF7A59"><h3>Don’t</h3><ul style="padding-left:18px;margin:6px 0 0"><li>Put two primary buttons side by side.</li><li>Use destructive for detach or unlink.</li><li>Change the height outside the size options.</li></ul></div></div>
+<h2 class="sub">Changelog</h2><div class="rows">${BTN.log.map(l=>`<div class="row"><p>${esc(l[1])}</p><span class="muted" style="font-size:13px">${esc(l[0])}</span></div>`).join('')}</div>
+<p class="muted" style="font-size:13px;margin-top:16px">Issues, pull requests and changelog are sample data. Variant colours approximate the app’s dark theme.</p>
+</div>`};
+const AIL=[
+{t:'Curious',c:'#A3A5AC',who:'You haven’t really used AI for work yet, or you tried and it felt like noise. The pace feels like a lot.',try:['Ask an assistant to summarise one long proposal thread, then check it against the thread.','Rewrite one piece of UI copy with it and keep only what you’d sign.','Book 30 minutes with an AI buddy and watch them work.']},
+{t:'Daily',c:'#19C6D6',who:'You use chat assistants for writing, research or summaries most days.',try:['Use one skill from Templates and skills on a real story.','Connect the Penpot MCP server and ask questions about an open file.','Write down one prompt that works and add it to the library.']},
+{t:'Builder',c:'#8B7CFF',who:'You run agents, write skills or connect tools through MCP.',try:['Turn a workflow you repeat into a skill and share it here.','Pair with someone at Curious level once this month.','Join the agentic design system project.']}];
+const INS=[
+{k:'MCP server',t:'Penpot MCP server',d:'Lets your AI client read and change the Penpot file you have open, through a plugin inside Penpot. Works with any client that speaks MCP.',cmd:'npx -y add-mcp -g -n penpot <your server URL>',note:'Generate your key and copy the server URL in Penpot › Integrations first.',u:'https://help.penpot.app/mcp/'},
+{k:'Skill',t:'Adoption job story',d:'Writes a job story in the team’s house style, with Description, Interaction and How to demo.',cmd:'/adoption-user-story',note:'Already in the team’s skills.'},
+{k:'Skill',t:'Research hub',d:'Researches a feature in Figma, Sketch and Framer, rates forum pains and builds a hub page.',cmd:'/us-research-hub',note:'Already in the team’s skills.'},
+{k:'Skill',t:'How to demo',d:'Turns a story into a step-by-step demo with named actors and checks.',cmd:'/how-to-demo-section',note:'Already in the team’s skills.'},
+{k:'Skill',t:'Bug report',d:'Turns a description or an error into a bug report in the team template.',cmd:'/bug-report',note:'Already in the team’s skills.'},
+{k:'Instructions',t:'AGENTS.md for penpot/rfcs',d:'A short file in the repo that tells any agent how proposals are written, labelled and closed.',cmd:'AGENTS.md',note:'Proposed: to write together.',u:'https://github.com/agentsmd/agents.md'}];
+const TPL=[
+['Write a job story for the core product (Adoption)','/adoption-user-story','Issue on GitHub'],
+['Write a story for Nitrate / Enterprise','/user-story-definition','Issue on GitHub'],
+['Research a feature','/us-research-hub','Research section'],
+['Prepare the demo of a story','/how-to-demo-section','Inside the story'],
+['Report a bug','/bug-report','Issue on GitHub'],
+['Report a bug without AI','GitHub issue template','Issue on GitHub','https://github.com/penpot/penpot/issues/new/choose'],
+['Propose a change','Proposal form','GitHub Discussions','#propuestas']];
+const AIR=[
+['Agent Skills: what a SKILL.md is','agentskills.io','https://agentskills.io/'],
+['Equipping agents with Agent Skills','Anthropic Engineering','https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills'],
+['AGENTS.md: a README for agents','agents.md on GitHub','https://github.com/agentsmd/agents.md'],
+['Penpot MCP server','Penpot user guide','https://help.penpot.app/mcp/'],
+['Design systems for AI agents','Headway','https://www.headway.io/blog/design-systems-for-ai-agents'],
+['Agentic AI and design systems: a practical guide','UX Collective','https://uxdesign.cc/agentic-ai-design-systems-figma-a-practical-guide-6ab0b681718d']];
+let aiLevel=load('ailevel','');
+V.ai=()=>head('ai','09','AI at Penpot','Some of us run agents every day; others haven’t started and feel the pace. This is where both meet: start at your level, install what works, and build the agentic design system together.','<a class="btn" href="#ai-ds">Agentic design system · in Design system</a>')+
+`<div class="col" style="max-width:980px;--c:${SC.ai}">
+<div class="sec-t"><h2>Where are you?</h2><span class="muted" style="font-size:13px">Pick one. Only you see it.</span></div>
+<div class="tools" style="grid-template-columns:repeat(3,minmax(0,1fr))">${AIL.map(l=>`<div class="tool ds-k" style="border:1.5px solid ${aiLevel===l.t?'var(--ink)':'transparent'}"><p>${lab(l.t,l.c)}</p><p style="margin-top:12px">${esc(l.who)}</p><h4>Try this week</h4><ol style="margin:0;padding-left:18px;display:grid;gap:6px">${l.try.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><button class="btn" data-lvl="${l.t}" style="margin-top:16px;height:36px">${aiLevel===l.t?'That’s me ✓':'That’s me'}</button></div>`).join('')}</div>
+<p class="muted" style="font-size:13.5px;margin:12px 0 56px">Feeling overwhelmed is normal. Nobody is expected to know everything; the AI clinic below exists for exactly this.</p>
+<div class="sec-t"><h2>Templates and skills</h2><span class="muted" style="font-size:13px">What the team already has, and when to use each</span></div>
+<div class="scroll"><table><thead><tr><th style="width:32%">I want to…</th><th>Use</th><th>Where it ends up</th><th></th></tr></thead><tbody>${TPL.map((x,i)=>`<tr><td>${esc(x[0])}</td><td><code style="background:var(--plate);padding:3px 8px;border-radius:6px;white-space:nowrap">${esc(x[1])}</code></td><td class="muted">${esc(x[2])}</td><td style="text-align:right">${x[1].startsWith('/')?`<button class="rec" data-copy="${i}">Copy</button>`:x[3]?`<a href="${esc(x[3])}" ${x[3].startsWith('http')?'target="_blank" rel="noopener"':''} style="font-size:13px">Open</a>`:''}</td></tr>`).join('')}</tbody></table></div>
+<h2 class="sub" style="margin-top:40px">Connect your tools</h2>
+<div class="rows">${INS.filter(x=>x.k!=='Skill').map(x=>`<div class="row"><div><div class="meta" style="margin:0 0 6px">${lab(x.k,x.k==='MCP server'?'#19C6D6':'#F2C230')}</div><h3>${esc(x.t)}</h3><p class="muted" style="font-size:14px;margin-top:4px">${esc(x.d)}</p><p style="margin-top:8px;font-size:13px"><code style="background:var(--plate);padding:3px 8px;border-radius:6px">${esc(x.cmd)}</code> <span class="muted">${esc(x.note)}</span></p></div><div class="right">${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener" style="font-size:13px">Docs ↗</a>`:''}</div></div>`).join('')}</div>
+<h2 class="sub">AI clinic</h2>
+<div class="quote"><p class="big">Bring a real task. Someone further along does it with you, out loud, in 30 minutes.</p><p class="muted" style="font-size:13px;margin-top:10px">Proposed. It uses the KUXUI slot: every other Wednesday, 12:30–13:00, whenever KUXUI has no other topic.</p></div>
+<div class="tools" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px">
+<div class="tool"><h4 style="margin-top:0">Before</h4><p>Add your task to the KUXUI agenda by Tuesday: a story to write, a research to start, copy to review. Real work, not a demo.</p></div>
+<div class="tool"><h4 style="margin-top:0">During</h4><p>A Builder shares their screen and does the task with you, saying what they ask the AI and why they throw away half of it. You drive the second half.</p></div>
+<div class="tool"><h4 style="margin-top:0">After</h4><p>You leave with the task moved forward and one thing to repeat alone. If a prompt or skill worked, it goes to Templates and skills.</p></div></div>
+<p class="muted" style="font-size:13.5px;margin-top:12px">Pairs mix levels on purpose: Builders with Curious or Daily, never Builders with Builders. Anyone can come and watch; nobody is asked to show their screen. If a prompt or skill worked, it goes to Templates and skills.</p>
+<div class="sec-t" style="margin-top:40px"><h2 style="font-size:22px">Example: Juan and Esther</h2><span class="muted" style="font-size:13px">Example session</span></div>
+<div class="tools" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr);margin-bottom:8px"><div class="tool"><p style="display:flex;gap:8px;align-items:center">${av('Juan')}Juan ${lab('Curious','#A3A5AC')}</p><p style="display:flex;gap:8px;align-items:center;margin-top:10px">${av('Esther')}Esther ${lab('Builder','#8B7CFF')}</p><h4>The task</h4><p>Write the job story for proposal <a href="#p12">#12, saving dashboard filters</a>, from its discussion.</p></div>
+<div class="tool" style="padding:8px 22px">${[['12:30','Juan brings the task','He has the discussion open and no idea where to start.'],['12:33','Esther asks for a first draft','She pastes the whole discussion and runs the team’s job story skill.'],['12:40','They read it together','Esther crosses out a vote count and a setting nobody asked for. Rule: everything in the story must be in the thread.'],['12:48','Juan drives','He asks it to add Alex’s backend note, and to move the shareable link to “Not in this story”.'],['12:58','Done','A draft ready for review, and Juan writes down what to repeat alone.']].map(r=>`<div style="display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)"><span class="muted" style="font-size:13px;font-variant-numeric:tabular-nums">${r[0]}</span><div><p style="font-weight:500">${esc(r[1])}</p><p class="muted" style="font-size:13.5px;margin-top:2px">${esc(r[2])}</p></div></div>`).join('')}</div></div>
+<div class="quote" style="margin-top:8px"><p class="big">“Paste the source, ask for a draft, cross out anything that isn’t in the source.”</p><p class="muted" style="font-size:13px;margin-top:10px">What Juan takes away to do on his own</p></div>
+<h2 class="sub" style="margin-top:32px">Read when you have ten minutes</h2>
+<div class="rows">${AIR.map(r=>`<a class="row" href="${esc(r[2])}" target="_blank" rel="noopener"><h3 style="font-weight:400">${esc(r[0])}</h3><span class="muted" style="font-size:13px">${esc(r[1])} ↗</span></a>`).join('')}</div>
+</div>`;
+const ADS=[
+['1','Readable','Pencil becomes something an agent can read without a person translating it: tokens in the W3C DTCG format, a short description on every component, usage rules written down.','In progress'],
+['2','Checking','Agents review designs against Pencil through the Penpot MCP server: wrong tokens, detached copies, one-off components. They comment; people decide. Shown as Pencil health in Design system.','Next'],
+['3','Building','Agents compose first drafts of screens from Pencil components. Designers review, fix and feed what they fix back into the system.','Later']];
+V['ai-ds']=()=>`<section class="head" style="--c:${SC.ds};padding-bottom:32px"><div class="chips"><a class="chip" href="#ds" style="text-decoration:none">« Design system</a><span class="chip"><i></i>Project</span><a class="chip" href="#ai" style="text-decoration:none">With AI at Penpot</a></div><h1>Agentic design system</h1><p>Make Pencil the context our agents work from, so what they produce uses our components and tokens instead of inventing new ones.</p><div class="act"><button class="btn pri" id="ai-prop">Propose an idea</button><a class="btn" href="#ds">Open Design system</a></div></section>
+<div class="col" style="max-width:980px;--c:${SC.ai}">
+<div class="meta4"><div><p>Status</p><p>Phase 1 · exploring</p></div><div><p>Owner</p><p>To define</p></div><div><p>Builds on</p><p>Pencil · Penpot MCP</p></div><div><p>Work happens</p><p>GitHub project board</p></div></div>
+<div class="sec-t"><h2>Three phases</h2></div>
+<div class="rows">${ADS.map(p=>`<div class="row"><div style="display:flex;gap:20px;align-items:flex-start"><span style="font-family:'Inter Tight',Arial,sans-serif;font-size:34px;line-height:1;color:var(--soft)">${p[0]}</span><div><h3>${esc(p[1])}</h3><p class="muted" style="font-size:14px;margin-top:4px;max-width:62ch">${esc(p[2])}</p></div></div><div class="right">${lab(p[3],p[3]==='In progress'?'#19C6D6':'#A3A5AC')}</div></div>`).join('')}</div>
+<h2 class="sub">How we’ll know it works</h2>
+<div class="nums"><div class="num"><b>0</b><p>new one-off components in agent drafts that pass review</p></div><div class="num"><b>All</b><p>Pencil components with a description an agent can read</p></div><div class="num"><b>1</b><p>agent check running on every design review</p></div></div>
+<p class="muted" style="font-size:13px;margin:12px 0 0">Targets, not results. Phase 1 starts with tokens and descriptions because agents can only follow what is written down.</p>
+<h2 class="sub">Open questions</h2><div class="rows">${['Who owns the project, and who from development joins?','Which component goes first as the readable example? Button is a good candidate.','Do agent checks comment on GitHub, in Penpot, or both?'].map(o=>`<div class="row"><p>${esc(o)}</p></div>`).join('')}</div>
+</div>`;
+const LOG=[
+['2 Dec 2026','Closing windows: 24 hours, 3 days by default or 5 for big changes; the decider can close early'],
+['2 Dec 2026','Simpler menu: three groups (Decide, Learn, Build). The agentic design system project moves to Design system'],
+['2 Dec 2026','Design system shows a Pencil health summary: score per component and what needs attention'],
+['2 Dec 2026','Design system moves to its own Build group; Pencil health becomes part of it'],
+['2 Dec 2026','Labs as a catalog of three concepts; templates now live once, in AI at Penpot › Templates and skills'],
+['2 Dec 2026','Labs: concepts from Backstage'],
+['2 Dec 2026','Help improve this page on every section, Informed role on proposals, contribution criteria for Pencil, public and internal labels, this changelog'],
+['2 Dec 2026','AI at Penpot: levels, installables, AI clinic in the KUXUI slot, and the agentic design system project'],
+['2 Dec 2026','Design system with Pencil, and the Button component page with Storybook and GitHub'],
+['2 Dec 2026','Research on nested variant properties'],
+['2 Dec 2026','Developers join from GitHub: comments and “Weighed in” on decisions'],
+['2 Dec 2026','New look, the Nib name and logo, per-page search'],
+['2 Dec 2026','First version: proposals, decisions, handbook, resources, learning paths, rituals']];
+SC.changelog='#A3A5AC';TRIO.changelog=[['steps','Small changes'],['bars','Written down'],['waves','Every week']];TAG.changelog='If it changed and nobody wrote it down, it didn’t change.';
+V.changelog=()=>head('changelog','10','Changelog','What changed in Nib, newest first. Every change starts as a proposal or a pull request in the repo.')+`<div class="col"><div class="rows">${LOG.map(l=>`<div class="row"><p>${esc(l[1])}</p><span class="muted" style="font-size:13px;white-space:nowrap">${esc(l[0])}</span></div>`).join('')}</div></div>`;
+const STARTS=[
+{t:'Proposal',d:'The proposal template with decider, consulted, informed and closing date.',how:'Opens the proposal form here; it becomes a GitHub Discussion.',cmd:'',act:'prop'},
+{t:'Research',d:'One research page for a feature: competitors, rated user pains, open questions.',how:'Runs the team’s research skill with the feature name and drops the result in Research.',cmd:'/us-research-hub <feature or issue>'},
+{t:'Job story',d:'A story in the team’s house style, with Description, Interaction and How to demo.',how:'Runs the job story skill from an issue or a closed proposal.',cmd:'/adoption-user-story <issue>'},
+{t:'Component page',d:'A Pencil component page: status, owner, Storybook, GitHub and usage rules.',how:'Creates the page from the Button template and links the component in ui/ds.',cmd:'Template: Button page'}];
+let SX=load('sx',[
+{k:'Offer',a:'Esther',t:'Pair on setting up the Penpot MCP server',d:'30 minutes, any Thursday morning.'},
+{k:'Ask',a:'Juan',t:'Looking for a research partner on colour tokens',d:'Two afternoons next week, comparing Figma and Tokens Studio.'},
+{k:'Embed',a:'Belén',t:'A designer with frontend for a week on variants',d:'Sit with the team while #11738 is built.'},
+{k:'Offer',a:'Toni',t:'Teach screen recording for feature demos',d:'One hour, for anyone who ships a feature.'}]);
+const PH=[['Button',[1,1,1,1,1]],['Inputs and text areas',[1,1,0,1,1]],['Selects and dropdowns',[1,0,1,0,1]],['Menus and context menus',[0,1,1,0,0]],['Modals and dialogs',[1,1,0,1,0]],['Toasts and notifications',[0,0,1,1,1]]];
+const PHC=['Description','Tokens','Accessibility','Storybook story','Penpot and code in sync'];
+let askA='';
+const askNib=(qq)=>{const w=qq.toLowerCase().split(/\W+/).filter(x=>x.length>3);if(!w.length)return '';let best=null,bs=0;P.forEach(p=>{const txt=(p.t+' '+p.problem+' '+(p.decision||'')+' '+p.labels.join(' ')).toLowerCase();const sc=w.filter(x=>txt.includes(x)).length;if(sc>bs){bs=sc;best=p}});
+if(!best)return `<p>I couldn’t find that in proposals or decisions. Try words like “filters”, “tokens” or “empty states”.</p>`;
+const p=best;return p.decision?`<p><b>${p.st==='done'?'Decided':'Declined'}</b> in <a href="#p${p.id}">#${p.id} ${esc(p.t)}</a>, by ${esc(p.decide)}:</p><p style="margin-top:6px">“${esc(p.decision)}”</p>`:`<p><a href="#p${p.id}">#${p.id} ${esc(p.t)}</a> is still open. ${esc(p.decide)} decides; it closes on ${fmt(D(p.close))}. Current proposal: ${esc(p.prop)}</p>`};
+const LABS=[
+{id:'sx',n:'Skill exchange',cat:'Productivity',ins:'Skill Exchange',val:'Find the colleague who knows, or offer what you know.',eff:'Medium effort',
+ why:'Some people know a lot about AI, video or tokens, others need it, and they only meet by chance.',how:'A shared board with three kinds of post: Offer (“I’ll teach this”), Ask (“I need someone for this”) and Embed (“a week with another team”).',ex:'Toni offers an hour on recording feature demos. Ester ships a feature next week, taps “I’m in” and they book it.',need:'A list the whole team can see. In the prototype, what you add stays in your browser.'},
+{id:'ask',n:'Ask Nib',cat:'AI',ins:'AiKA',val:'Ask in plain words, get the decision and its link.',eff:'High effort',
+ why:'Decisions are written down, but you need to know where. Someone new doesn’t even know what to ask.',how:'Type a normal question. It answers only from what the team decided or wrote, always with the link to the source.',ex:'Juan asks what we decided about empty states. Nib answers: decided in #9 by Miryam, short illustration plus main action.',need:'Read access to GitHub, the handbook and Pencil, and a rule to never answer without a source.'}];
+const cx=(l)=>lab('Concept · '+l.toLowerCase(),l==='Medium effort'?'#F2C230':'#FF7A59');
+const lcard=(x,i)=>`<div class="tool ds-k" style="display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="chip">${x.cat}</span><span class="muted" style="font-size:12.5px">Concept</span></div><div style="margin:16px -22px 0;height:120px;position:relative">${plate(['nodes','waves'][i],SC.labs,'50%').replace('class="plate"','class="plate" style="border-radius:0;aspect-ratio:auto;height:120px;--c:'+SC.labs+'"')}</div><h3 style="font-size:20px;margin-top:16px">${esc(x.n)}</h3><p style="margin-top:6px">${esc(x.val)}</p><p class="muted" style="font-size:12.5px;margin-top:10px">Inspired by Spotify’s ${esc(x.ins)} · ${esc(x.eff)}</p><button class="btn" data-go-lab="${x.id}" style="margin-top:auto;align-self:flex-start;height:36px;margin-top:16px">Explore</button></div>`;
+const ldetail=(x,demo)=>`<section id="lab-${x.id}" style="scroll-margin-top:24px"><h2 class="sub" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">${esc(x.n)} ${cx(x.eff)}</h2>
+<div class="tools" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px">${[['The problem',x.why],['How it works',x.how],['Example',x.ex],['What it needs',x.need]].map(c=>`<div class="tool"><h4 style="margin-top:0">${c[0]}</h4><p>${esc(c[1])}</p></div>`).join('')}</div>${demo}</section>`;
+V.labs=()=>head('labs','11','Labs','Product ideas for the team, modelled on the plugins Spotify built on Backstage. Each one solves a real problem we have; none is decided yet.')+
+`<div class="col" style="max-width:1000px;--c:${SC.labs}">
+<div class="tools" style="grid-template-columns:repeat(2,minmax(0,1fr))">${LABS.map(lcard).join('')}</div>
+<p class="muted" style="font-size:13px;margin:12px 0 0">Templates for stories, research and bugs live in <a href="#ai">AI at Penpot › Templates and skills</a>. Pencil health lives in <a href="#ds-health">Design system</a>.</p>
+${ldetail(LABS[0],`<p class="muted" style="font-size:13px;margin-bottom:6px">Try it</p><div class="rows">${SX.map(x=>`<div class="row"><div><div class="meta" style="margin:0 0 6px">${lab(x.k,x.k==='Offer'?'#2FCF8A':x.k==='Ask'?'#8B7CFF':'#19C6D6')}<span style="display:flex;gap:6px;align-items:center">${av(x.a)}${esc(x.a)}</span></div><h3>${esc(x.t)}</h3><p class="muted" style="font-size:14px;margin-top:4px">${esc(x.d)}</p></div><div class="right"><button class="rec" data-sxr>I’m in</button></div></div>`).join('')}</div>
+<form id="sxf" style="display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:8px;margin-top:14px"><select id="sxk" aria-label="Type"><option>Offer</option><option>Ask</option><option>Embed</option></select><input type="text" id="sxt" placeholder="What you offer or need" aria-label="What you offer or need"><button class="btn pri" type="submit">Add</button></form>`)}
+${ldetail(LABS[1],`<p class="muted" style="font-size:13px;margin-bottom:6px">Try it · this demo only searches Nib’s sample proposals</p><div class="box"><form id="askf" style="display:flex;gap:8px"><input type="text" id="askq" placeholder="What did we decide about empty states?" aria-label="Ask Nib"><button class="btn pri" type="submit">Ask</button></form>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">${['What did we decide about empty states?','Who decides the colour tokens?','Keyboard shortcuts to align?'].map(x=>`<button class="tab" data-ask="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+<div id="aska" style="margin-top:16px">${askA}</div></div>`)}
+</div>`;
+V['ds-health']=()=>{const tot=PH.reduce((a,[n,r])=>a+r.filter(Boolean).length,0);
+return `<section class="head" style="--c:${SC.ds};padding-bottom:32px"><div class="chips"><a class="chip" href="#ds" style="text-decoration:none">« Design system</a>${lab('Concept · high effort','#FF7A59')}<span class="chip">Internal</span></div><h1>Pencil health</h1><p>An agent checks every Pencil component each week and writes the result here. Inspired by Soundcheck, the plugin Spotify uses to keep its software healthy.</p></section>
+<div class="col" style="max-width:1000px;--c:${SC.ds}">
+<div class="tools" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:48px">${[['The problem','Nobody knows which components are finished: one has no description, another uses fixed colours, another doesn’t match the code.'],['How it works','Five checks per component, run by an agent through the Penpot MCP server and GitHub. The table updates every week.'],['Example','Menus scores 2 of 5. Clara opens a proposal to fix it; the next week it’s green.'],['What it needs','Phase 2 of the agentic design system: agents that read Penpot and the code and compare them.']].map(c=>`<div class="tool"><h4 style="margin-top:0">${c[0]}</h4><p>${esc(c[1])}</p></div>`).join('')}</div>
+<div class="sec-t"><h2>This week</h2><span class="muted" style="font-size:13px">${tot} of ${PH.length*5} checks pass · sample data</span></div>
+<div class="scroll"><table><thead><tr><th>Component</th>${PHC.map(c=>`<th>${c}</th>`).join('')}<th>Score</th></tr></thead><tbody>${PH.map(([n,r])=>`<tr><td>${n==='Button'?'<a href="#ds-button">Button</a>':esc(n)}</td>${r.map(v=>`<td>${v?'<span style="color:#1F8A57">✓ Pass</span>':'<span style="color:#C83E22">✕ Missing</span>'}</td>`).join('')}<td style="white-space:nowrap">${r.filter(Boolean).length} / 5</td></tr>`).join('')}</tbody></table></div>
+<h2 class="sub">The five checks</h2><div class="rows">${[['Description','A short description and usage rules a person and an agent can read.'],['Tokens','Colour, type, spacing and radius come from Foundations tokens, not fixed values.'],['Accessibility','Keyboard, visible focus and contrast pass.'],['Storybook story','The component has a story, so developers can see and test it.'],['Penpot and code in sync','Variants and properties in the library match ui/ds.']].map(c=>`<div class="row"><div><h3>${c[0]}</h3><p class="muted" style="font-size:14px;margin-top:4px">${c[1]}</p></div></div>`).join('')}</div>
+<p class="muted" style="font-size:13px;margin-top:16px">The checks are the contribution criteria of the Design system page, made automatic.</p>
+</div>`};
+V.rituales=()=>{const thu=nextDow(4);
+const rec=[
+{d:`${wd(thu)} ${fmt(thu)}`,s:'Every Thursday · 12:30–13:30',t:'Weekly update',x:'The whole team shares what moved this week and what’s blocked.',b:lab('Weekly',SC.rituales)},
+{d:'Every other Wednesday',s:'12:30–13:00',t:'KUXUI',x:'Only held when there’s a topic. When nobody brings one, the slot becomes an AI clinic: a real task done in pairs, mixing levels.',b:lab('Fortnightly, if there’s a topic',SC.rituales)},
+{d:'In the KUXUI slot',s:'30 minutes, when KUXUI is free',t:'AI clinic',x:'Someone further along does a real task with you, out loud. See AI at Penpot for how it works.',b:lab('New · proposed','#19C6D6')}];
+const one=[
+{d:'Thu 26 Nov',s:'11:30–12:15',t:'Clémentine on Penpot’s accessibility',x:'A talk by a collaborator who came in to share her work on accessibility in Penpot.',b:lab('Past session',dotc.closed)},
+{d:'Next guest to be announced',s:'Occasional',t:'FoW · Friends of Willy',x:'Special guests from other companies explain how their teams work.',b:lab('Guest series','#FF6FA8')},
+{d:'FoW wishlist',s:'Invitation not sent (yet)',t:'Dylan Field, CEO of Figma',x:'The talk we’d love him to give: “How to compete with an open-source tool that won’t stop shipping”. Snacks on us.',b:lab('Wishlist · just kidding',dotc.closed)}];
+const prop=[
+{d:'Monday stand-up',s:'5 minutes',t:'Resource of the week',x:'Someone different shares one thing from Resources.',b:lab('Proposed',dotc.closed)},
+{d:'Last Friday of the month',s:'12:00',t:'Show and tell',x:'Everyone shows something they’re working on. Recorded and linked here.',b:lab('Proposed',dotc.closed)}];
+const rows=(a)=>`<div style="border-top:1px solid var(--line)">${a.map(i=>`<div class="when"><div><p class="d">${esc(i.d)}</p><p class="muted" style="font-size:14px;margin-top:4px">${esc(i.s)}</p></div><div><h3 style="font-size:18px">${esc(i.t)}</h3><p class="muted" style="margin-top:4px">${esc(i.x)}</p></div><div>${i.b}</div></div>`).join('')}</div>`;
+return head('rituales','08','Rituals','The meetings that hold the team together, and the one-off sessions worth not missing.')+
+`<div class="col"><h2 class="sub" style="margin-top:0">Recurring</h2>${rows(rec)}<h2 class="sub">One-off sessions</h2>${rows(one)}<h2 class="sub">Proposed in this hub</h2>${rows(prop)}</div>`};
+
+V._team=()=>{
+const own=(n)=>{const a=[];P.filter(p=>p.decide===n&&p.st==='open').forEach(p=>a.push('Decides #'+p.id));CH.filter(c=>c.ow.includes(n)).forEach(c=>a.push('Chapter '+c.n));BH.filter(b=>b.ow===n).forEach(b=>a.push('Research · '+b.t));P.filter(p=>p.cm.some(m=>m.a===n||(m.r||[]).some(r=>r.a===n))).forEach(p=>a.push('Commented on #'+p.id));return a};
+const grp=(area)=>`<div style="border-top:1px solid var(--line)">${TEAM.filter(t=>t.area===area).map(t=>`<div class="person">${av(t.n)}<div><h3>${esc(t.n)}</h3><p class="muted" style="font-size:14px">${esc(t.role)}</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">${own(t.n).map(o=>`<span class="lab">${esc(o)}</span>`).join('')}</div></div></div>`).join('')}</div>`;
+return head('team','09','People','Who’s on the team, what they do and what they own in this hub.')+`<div class="col"><h2 class="sub" style="margin-top:0">Product design</h2>${grp('Product')}<h2 class="sub">Communication</h2>${grp('Comms')}<h2 class="sub">Development</h2><p class="muted" style="margin:-6px 0 14px;font-size:14px">Developers weigh in from GitHub, where proposals live. Their comments show up here like everyone else’s.</p>${grp('Dev')}</div>`};
+
+const main=document.getElementById('main');
+const modal=document.getElementById('modal'),mbox=document.getElementById('mbox');
+const close=()=>modal.classList.remove('on');
+modal.addEventListener('click',e=>{if(e.target===modal)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+const render=()=>{
+let h=(location.hash||'#inicio').slice(1);let html,key=h;
+if(/^p\d+$/.test(h)){html=V.p(+h.slice(1));key='propuestas'}else if(h==='research-nested'){html=V[h]();key='research'}else if(h==='ds-button'||h==='ds-health'||h==='ai-ds'){html=V[h]();key='ds'}else{if(!V[h]||h==='p'){h='inicio';key='inicio'}html=V[h]()}
+const showSearch=true;
+main.innerHTML=`<div class="top">${showSearch?`<label class="search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg><input id="q" type="text" placeholder="Search ${h==='recursos'?'resources':h==='propuestas'?'proposals':'this page'}" value="${esc(h==='recursos'?rq:(h==='propuestas'?q:(qs[h]||'')))}" aria-label="Search"></label>`:''}</div><div class="fade">${html}${h!=='inicio'?`<div class="box" style="margin-top:72px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><div><h3>Help improve this page</h3><p class="muted" style="font-size:14px;margin-top:4px">Something wrong, missing or out of date? Anyone in the team can change it.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="improve">Propose a change</button><span class="btn" title="In the real hub this opens the page’s file in the repo" style="cursor:default;opacity:.6">Edit on GitHub ↗</span></div></div>`:''}</div><footer class="foot"><div><p class="big">Open source.<br><span>Open decisions.</span></p><p class="muted" style="font-size:13px;margin-top:14px">Nib · Penpot design and comms team · v0.1 · The work happens on GitHub</p></div><nav><a href="#changelog">Changelog</a><a href="#propuestas">Proposals</a><a href="#decisiones">Decisions</a><a href="#handbook">Handbook</a><a href="#recursos">Resources</a><a href="#rituales">Rituals</a></nav></footer>`;
+document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===key));
+document.getElementById('c-open').textContent=P.filter(p=>p.st==='open').length;
+document.getElementById('c-res').textContent=R.length;
+bind(h);
+};
+
+const PEOPLE=TEAM.map(t=>t.n);
+const newProp=()=>{
+mbox.innerHTML=`<h2>New proposal</h2><p class="muted" style="margin-top:8px">Fill in the template. It’s created as a GitHub Discussion and a link is posted in Mattermost.</p>
+<form id="pform"><label for="pt">Title</label><input type="text" id="pt" required placeholder="Group layers by type in the left panel">
+<label for="pp">Problem</label><textarea id="pp" required placeholder="What happens today and who it affects"></textarea>
+<label for="po">Options (one per line, at least two)</label><textarea id="po" required placeholder="Group by type&#10;Group by page&#10;Do nothing"></textarea>
+<label for="pr">Proposal</label><input type="text" id="pr" required placeholder="The chosen option and why">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px"><div><label for="pd">Who decides</label><select id="pd">${PEOPLE.map(n=>`<option>${n}</option>`).join('')}</select></div><div><label for="pc">Closes in</label><select id="pc"><option value="1">24 hours · quick</option><option value="3" selected>3 working days · default</option><option value="5">5 working days · big change</option></select></div><div><label for="pl">Area</label><select id="pl"><option>UX</option><option>Design system</option><option>Comms</option><option>Workspace</option></select></div></div>
+<label>Who to consult (2 or 3)</label><div style="display:flex;flex-wrap:wrap;gap:6px">${PEOPLE.map(n=>`<label style="margin:0;display:flex;gap:6px;align-items:center;color:var(--ink);font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer"><input type="checkbox" name="pcons" value="${n}" id="pc-${n}">${n}</label>`).join('')}</div>
+<label>Who to inform when it closes (optional)</label><div style="display:flex;flex-wrap:wrap;gap:6px">${PEOPLE.map(n=>`<label style="margin:0;display:flex;gap:6px;align-items:center;color:var(--ink);font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer"><input type="checkbox" name="pinf" value="${n}" id="pi-${n}">${n}</label>`).join('')}</div>
+<p id="perr" style="color:#D9462A;font-size:13px;margin-top:10px;min-height:18px"></p>
+<div style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="btn" id="pcancel">Cancel</button><button class="btn pri" type="submit">Publish proposal</button></div></form>`;
+modal.classList.add('on');document.getElementById('pt').focus();
+document.getElementById('pcancel').onclick=close;
+document.getElementById('pform').onsubmit=e=>{e.preventDefault();
+const cons=[...document.querySelectorAll('input[name=pcons]:checked')].map(i=>i.value);
+const opts=document.getElementById('po').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,3);
+if(opts.length<2){document.getElementById('perr').textContent='Add at least two options.';return}
+if(cons.length<2||cons.length>3){document.getElementById('perr').textContent='Pick 2 or 3 people to consult.';return}
+const id=Math.max(...P.map(p=>p.id))+1;const days=+document.getElementById('pc').value;
+P.unshift({id,inf:[...document.querySelectorAll('input[name=pinf]:checked')].map(i=>i.value),t:document.getElementById('pt').value.trim(),st:'open',close:days===5?7:days,labels:[document.getElementById('pl').value],author:'You',decide:document.getElementById('pd').value,cons,problem:document.getElementById('pp').value.trim(),options:opts,prop:document.getElementById('pr').value.trim(),poll:opts.map(()=>0),cm:[]});
+save('props',P);close();location.hash='p'+id};
+};
+
+const decideP=(p)=>{
+mbox.innerHTML=`<h2>Close with a decision</h2><p class="muted" style="margin-top:8px">Write what was decided and why. It’s marked as the answer on GitHub, added to the log, and the Informed people get a Mattermost message.</p>
+<form id="dform"><label for="dd">Decision</label><textarea id="dd" required placeholder="Option B: … because …"></textarea>
+<label for="ds">Outcome</label><select id="ds"><option value="done">Decided</option><option value="closed">Declined</option></select>
+<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px"><button type="button" class="btn" id="dcancel">Cancel</button><button class="btn pri" type="submit">Close proposal</button></div></form>`;
+modal.classList.add('on');document.getElementById('dd').focus();
+document.getElementById('dcancel').onclick=close;
+document.getElementById('dform').onsubmit=e=>{e.preventDefault();p.decision=document.getElementById('dd').value.trim();p.st=document.getElementById('ds').value;p.close=0;save('props',P);close();render()};
+};
+
+const newRes=()=>{
+mbox.innerHTML=`<h2>Add a resource</h2><form id="rform"><label for="rt">Title</label><input type="text" id="rt" required placeholder="Name of the course, book or article">
+<label for="ru">Link</label><input type="text" id="ru" required placeholder="https://…">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px"><div><label for="rty">Type</label><select id="rty"><option>Course</option><option>Book</option><option>Article</option><option>Guide</option><option>Website</option><option>Talk</option></select></div><div><label for="rto">Topic</label><input type="text" id="rto" required placeholder="Accessibility"></div></div>
+<p id="rerr" style="color:#D9462A;font-size:13px;margin-top:10px;min-height:18px"></p>
+<div style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="btn" id="rcancel">Cancel</button><button class="btn pri" type="submit">Add</button></div></form>`;
+modal.classList.add('on');document.getElementById('rt').focus();
+document.getElementById('rcancel').onclick=close;
+document.getElementById('rform').onsubmit=e=>{e.preventDefault();const u=document.getElementById('ru').value.trim();
+if(!/^https?:\/\//.test(u)){document.getElementById('rerr').textContent='The link must start with https://';return}
+R.unshift({t:document.getElementById('rt').value.trim(),ty:document.getElementById('rty').value,topic:document.getElementById('rto').value.trim(),u,by:'You',n:0});save('res',R);rt='All';close();render()};
+};
+
+const qs={};
+const pageFilter=(h)=>{const v=(qs[h]||'').trim();const sel='.row,.when,.person,.toc button,.tile,.tool,.g3>div,.res,tbody tr,.nums .num,.ds-k';let shown=0,tot=0;main.querySelectorAll(sel).forEach(el=>{tot++;const ok=!v||el.textContent.toLowerCase().includes(v);el.style.display=ok?'':'none';if(ok)shown++});let n=document.getElementById('nores');if(v&&tot&&!shown){if(!n){n=document.createElement('p');n.id='nores';n.className='empty';main.querySelector('.fade').appendChild(n)}n.textContent='Nothing on this page matches “'+v+'”.'}else if(n)n.remove()};
+const bind=(h)=>{pageFilter(h);
+const qi=document.getElementById('q');
+if(qi)qi.addEventListener('input',e=>{const v=e.target.value.toLowerCase();if(h!=='recursos'&&h!=='propuestas'){qs[h]=v;pageFilter(h);return}if(h==='recursos')rq=v;else q=v;const pos=e.target.selectionStart;render();const n=document.getElementById('q');n.focus();n.setSelectionRange(pos,pos)});
+main.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;render()});
+main.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{rt=b.dataset.t;render()});
+main.querySelectorAll('[data-ru]').forEach(b=>b.onclick=()=>{route=b.dataset.ru;render()});
+main.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{chap=+b.dataset.c;render()});
+main.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
+main.querySelectorAll('[data-rec]').forEach(b=>b.onclick=()=>{const k=b.dataset.rec;recs[k]=!recs[k];save('recs',recs);render()});
+main.querySelectorAll('[data-s]').forEach(c=>c.onchange=()=>{const a=steps[route]||[];a[+c.dataset.s]=c.checked;steps[route]=a;save('steps',steps);render()});
+const np=document.getElementById('newp');if(np)np.onclick=newProp;
+const imp=document.getElementById('improve');if(imp)imp.onclick=()=>{newProp();const t=(main.querySelector('.head h1')||{}).textContent||'Nib';document.getElementById('pt').value='Nib · '+t.replace(/\s+/g,' ').trim()+': ';};
+main.querySelectorAll('[data-lvl]').forEach(b=>b.onclick=()=>{aiLevel=aiLevel===b.dataset.lvl?'':b.dataset.lvl;save('ailevel',aiLevel);render()});
+main.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(TPL[+b.dataset.copy][1]);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>{b.textContent='Copy'},1600)});
+const aip=document.getElementById('ai-prop');if(aip)aip.onclick=()=>{newProp();document.getElementById('pt').value='Agentic DS: ';document.getElementById('pl').value='Design system'};
+main.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{const x=STARTS[+b.dataset.start];if(x.act==='prop'){newProp();return}mbox.innerHTML=`<h2>Start: ${esc(x.t)}</h2><p class="muted" style="margin-top:8px">Concept. ${esc(x.how)}</p><p style="margin-top:16px"><code style="background:var(--plate);padding:6px 10px;border-radius:8px;display:inline-block">${esc(x.cmd)}</code></p><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:20px"><button class="btn" id="mclose">Close</button><button class="btn pri" id="mcopy">Copy</button></div>`;modal.classList.add('on');document.getElementById('mclose').onclick=close;document.getElementById('mcopy').onclick=async(e)=>{try{await navigator.clipboard.writeText(x.cmd);e.target.textContent='Copied'}catch(err){e.target.textContent='Select and copy'}}});
+main.querySelectorAll('[data-go-lab]').forEach(b=>b.onclick=()=>{const t=document.getElementById('lab-'+b.dataset.goLab);if(t)t.scrollIntoView({behavior:'smooth'})});
+main.querySelectorAll('[data-sxr]').forEach(b=>b.onclick=()=>{b.classList.toggle('me');b.textContent=b.classList.contains('me')?'You’re in ✓':'I’m in'});
+const sxf=document.getElementById('sxf');if(sxf)sxf.onsubmit=e=>{e.preventDefault();const t=document.getElementById('sxt').value.trim();if(!t)return;SX.unshift({k:document.getElementById('sxk').value,a:'You',t,d:'Added just now.'});save('sx',SX);render()};
+const askf=document.getElementById('askf');const doAsk=(v)=>{askA=askNib(v);const a=document.getElementById('aska');if(a)a.innerHTML=askA};if(askf)askf.onsubmit=e=>{e.preventDefault();doAsk(document.getElementById('askq').value)};
+main.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>{document.getElementById('askq').value=b.dataset.ask;doAsk(b.dataset.ask)});
+main.querySelectorAll('[data-sb]').forEach(b=>b.onclick=()=>{sbState=b.dataset.sb;render()});
+const dp=document.getElementById('ds-prop');if(dp)dp.onclick=()=>{newProp();document.getElementById('pt').value='Button: ';document.getElementById('pl').value='Design system';document.getElementById('pd').value='Clara'};
+const nr=document.getElementById('newr');if(nr)nr.onclick=newRes;
+if(/^p\d+$/.test(h)){const p=P.find(x=>x.id===+h.slice(1));if(!p)return;
+main.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const i=+b.dataset.v;votes[p.id]=votes[p.id]===i?undefined:i;save('votes',votes);render()});
+const cf=document.getElementById('cform');if(cf)cf.onsubmit=e=>{e.preventDefault();const t=document.getElementById('ctext').value.trim();if(!t)return;p.cm.push({a:'You',t,r:[]});save('props',P);render()};
+const dc=document.getElementById('decide');if(dc)dc.onclick=()=>decideP(p);}
+};
+
+window.addEventListener('hashchange',()=>{render();try{window.scrollTo(0,0)}catch(e){};const n=document.getElementById('q');if(n&&n.value){n.focus();n.setSelectionRange(n.value.length,n.value.length)}});
+render();
+}
+</script>
+</body>
+</html>
