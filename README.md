@@ -1,7 +1,5 @@
 # Nib
 
-Prototype of Nib, the hub for the Penpot design team: proposals and decisions from GitHub Discussions, handbook, Pencil design system, resources, research, rituals and AI.
+A prototype hub for the Penpot product team. It pulls proposals and decisions from GitHub Discussions and puts them next to the handbook, Pencil, resources, research, rituals and AI.
 
-All data in this prototype is sample data. Anything you add is saved only in your own browser.
-
-Published with GitHub Pages from the `main` branch.
+For now everything is sample data. If you add something, it only stays in your browser.
