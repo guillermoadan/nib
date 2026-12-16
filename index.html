@@ -117,7 +117,21 @@ a.row:hover h3{text-decoration:underline;text-underline-offset:3px}
 .fig figcaption{font-size:13px;color:var(--muted);margin-top:8px}
 .ctx{border-left:3px solid var(--c);padding:4px 0 4px 14px;margin:10px 0}
 .ctx p{margin:0}.ctx .src{font-size:12.5px;color:var(--muted);margin-top:4px}
+#hlp{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#hlpb{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 17px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.12);display:grid;place-items:center}
+#hlpb:hover{border-color:var(--c,#8B7CFF)}
+#hlpb[aria-expanded="true"]{background:var(--ink);color:var(--bg)}
+#hlpp{width:330px;max-width:calc(100vw - 40px);max-height:70vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.16);padding:18px 18px 16px;position:relative}
+#hlpp::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;border-radius:16px 16px 0 0;background:var(--c,#8B7CFF)}
+#hlpp h5{margin:0;font-size:12px;font-weight:500;color:var(--muted)}
+#hlpp h3{margin:4px 0 10px;font-size:19px;font-weight:500;letter-spacing:-.01em}
+#hlpp p.k{margin:12px 0 3px;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+#hlpp p.v{margin:0;font-size:14px;line-height:1.45}
+#hlpp .tip{margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--plate);font-size:13px}
+@media print{#hlp{display:none}}
 .aisum{border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--c) 7%,var(--bg)),var(--bg));border-radius:14px;padding:18px 20px;margin-bottom:24px}
+.aisum summary{cursor:pointer;list-style:none}.aisum summary::-webkit-details-marker{display:none}
+.aisum .aitog::after{content:'Show details ▾'}.aisum[open] .aitog::after{content:'Hide ▴'}
 .aisum li{margin:3px 0;font-size:14.5px}.aidot{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-size:12px}
 .smpb{background:color-mix(in srgb,var(--c) 10%,var(--plate));border-radius:12px;padding:12px 16px;font-size:14px;margin-bottom:20px}
 .cm .when{color:var(--muted);font-size:12.5px}
@@ -452,7 +466,7 @@ const SUM={
 8:{tl:'Aligning objects only worked with the mouse. Decided: Alt + arrow keys.',st:'Decided by Andy. Option A had 4 of 6 votes.',pts:['Andrés: Alt + arrows clashes with nothing we ship.','Clara: add it to the shortcuts panel.'],open:[],next:'Done. Documented in the accessibility chapter.'},
 7:{tl:'Export felt hidden in a menu. Declined: research showed the current menu isn’t a problem for most people.',st:'Declined by Esther.',pts:[],open:[],next:'Closed. Reopen only with new data.'}};
 const sumBox=p=>{const m=SUM[p.id];if(!m)return '';const L=(h,a)=>a&&a.length?`<p class="side-k" style="margin-top:14px">${h}</p><ul style="margin:6px 0 0;padding-left:18px">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
-return `<div class="aisum"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><p style="display:flex;gap:8px;align-items:center;margin:0"><span class="aidot">✦</span><b>Summary</b><span class="muted" style="font-size:12.5px">by AI, from the whole thread · updated with each new comment</span></p></div><p style="margin-top:10px;font-size:15.5px">${esc(m.tl)}</p><p class="side-k" style="margin-top:14px">Where it stands</p><p style="margin-top:4px">${esc(m.st)}</p>${L('Points raised',m.pts)}${L('Still open',m.open)}<p class="side-k" style="margin-top:14px">Next step</p><p style="margin-top:4px">${esc(m.next)}</p><p class="muted" style="font-size:12px;margin-top:14px">Written by AI. If something is wrong, say so in the thread: the summary is rewritten from it.</p></div>`};
+return `<details class="aisum"><summary><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><p style="display:flex;gap:8px;align-items:center;margin:0"><span class="aidot">✦</span><b>Summary</b><span class="muted" style="font-size:12.5px">by AI, from the whole thread</span></p><span class="muted aitog" style="font-size:12.5px"></span></div><p style="margin-top:10px;font-size:15.5px">${esc(m.tl)}</p></summary><p class="side-k" style="margin-top:14px">Where it stands</p><p style="margin-top:4px">${esc(m.st)}</p>${L('Points raised',m.pts)}${L('Still open',m.open)}<p class="side-k" style="margin-top:14px">Next step</p><p style="margin-top:4px">${esc(m.next)}</p><p class="muted" style="font-size:12px;margin-top:14px">Written by AI and updated with each new comment. If something is wrong, say so in the thread: the summary is rewritten from it.</p></details>`};
 const MK={
 today:()=>`<div class="mk"><div class="cv"><span class="lbl">A4 · board</span><div class="pg"><span></span></div><div class="nt">3 mm bleed = 11.34 px?</div></div><div class="pn"><h6>Board</h6><div class="rw"><div class="fd"><i>Preset</i><b>A4</b></div></div><h6>Measures</h6><div class="rw"><div class="fd"><i>W</i><b>794</b></div><div class="fd"><i>H</i><b>1123</b></div></div><div class="rw"><div class="fd"><i>X</i><b>0</b></div><div class="fd"><i>Y</i><b>0</b></div></div><p style="color:#8f9096;margin:6px 0 0">Only pixels. Whole numbers.</p></div></div>`,
 optB:()=>`<div class="mk"><div class="cv"><span class="lbl">A4 poster · board in mm</span><div class="pg"><div class="bl"></div><span></span></div></div><div class="pn"><h6>Board</h6><div class="rw"><div class="fd"><i>Preset</i><b>A4</b></div><div class="fd on"><i>Unit</i><b>mm ▾</b></div></div><h6>Measures</h6><div class="rw"><div class="fd"><i>W</i><b>210 mm</b></div><div class="fd"><i>H</i><b>297 mm</b></div></div><div class="rw"><div class="fd on"><i>Bleed</i><b>3 mm</b></div></div><p style="color:#8f9096;margin:6px 0 0">Stored as px underneath: 793.7 × 1122.5</p></div></div>`,
@@ -680,6 +694,7 @@ V['ai-ds']=()=>`<section class="head" style="--c:${SC.ds};padding-bottom:32px"><
 <h2 class="sub">Open questions</h2><div class="rows">${['Who owns the project, and who from development joins?','Which component goes first as the readable example? Button is a good candidate.','Do agent checks comment on GitHub, in Penpot, or both?'].map(o=>`<div class="row"><p>${esc(o)}</p></div>`).join('')}</div>
 </div>`;
 const LOG=[
+['16 Dec 2026','A ? bubble on every page explains what it is, what it holds and what it’s for; AI summaries fold away'],
 ['16 Dec 2026','Every proposal opens with an AI summary of the thread'],
 ['16 Dec 2026','A complete sample proposal (#14, physical units) built on a real public thread, with screens and a longer conversation'],
 ['16 Dec 2026','Pencil health compares the Pencil App library in Penpot with the code, by name'],
@@ -774,6 +789,31 @@ const close=()=>modal.classList.remove('on');
 modal.addEventListener('click',e=>{if(e.target===modal)close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 
+const HELP={
+inicio:['Home','The front door to Nib.','What’s closing soon, this week in short, and a way into every section.','Know in a minute what needs you today.'],
+propuestas:['Proposals','Everything the team is deciding right now. Each proposal is a private GitHub Discussion; Nib just shows it.','Open proposals with who decides, who’s consulted, when it closes and how the poll looks.','Give your view before it closes, so decisions don’t reopen later.','Quick doubts don’t need a proposal: ask in Mattermost.'],
+pdetail:['A proposal','One decision in progress, or already closed.','An AI summary on top, then the problem, options, proposal, screens and the conversation. Roles and the poll are on the right.','Understand it fast and add your view.','To reopen a closed one, open a new proposal with new information.'],
+decisiones:['Decisions','The log of closed proposals.','What was decided, who decided, why, and who weighed in.','Check here before bringing back a topic: the answer may already exist.'],
+handbook:['Handbook','How we design at Penpot, written a chapter at a time.','Chapters with an owner and a version: principles, process, tools.','Answer “how do we do this here?” without asking around.','Something wrong? Open a proposal to fix it.'],
+recursos:['Resources','What the team recommends.','Courses, articles, books and tools for product design, and for comms image and video.','Stop losing good links in bookmarks and chats.','Add one and vote the ones you found useful.'],
+rutas:['Learning paths','First steps, by profile.','Short lists of steps. Your progress is saved in this browser.','Help new people get going without reading everything.'],
+research:['Research','What we learn before designing a feature.','One page per topic: how other tools solve it, what users ask for, and what we propose.','Don’t repeat research, and decide with evidence.','Internal: it can quote people and threads.'],
+'research-nested':['A research page','An example of a short research page.','How the feature works elsewhere, what users ask for in forums, and what it means for Penpot.','A quick, shared overview before the story is written.'],
+rituales:['Rituals','Our meetings and get-togethers.','What each one is for, when it happens and what to bring: weekly, KUXUI, AI clinic, talks and FoW.','Know where to bring what, and keep meetings few.'],
+ai:['AI at Penpot','AI for every level, including people who haven’t started.','Levels, templates and skills, how to connect tools (MCP), and the AI clinic.','Nobody falls behind: start where you are.'],
+'ai-ds':['Agentic design system','A project to make Pencil the context AI agents work from.','Three phases: readable, checking and building.','Agents reuse our components and tokens instead of inventing new ones.'],
+ds:['Design system','Pencil, in Penpot and in code.','Foundations, components, a health summary, how Penpot and code compare, and when something goes into Pencil.','Know what exists before making a one-off.','The component data comes from penpot/penpot.'],
+'ds-health':['Pencil health','How finished each component is.','Automatic checks per component: Storybook, docs, tokens, and whether it’s in Pencil App.','Pick what to fix next, with data.'],
+'ds-button':['A component page','An example of what every component page should have.','Status, owner, health, preview, recent changes from GitHub, and do’s and don’ts.','One place to understand a component before using or changing it.'],
+labs:['Labs','Ideas we are exploring.','Concepts inspired by Spotify’s Backstage plugins, with the problem each solves.','Try ideas without committing to them.','Nothing here is decided.'],
+changelog:['Changelog','What changed in Nib.','Every change to this site, newest first.','See what’s new since your last visit.']};
+const hlpPaint=(h)=>{const k=/^p\d+$/.test(h)?'pdetail':(HELP[h]?h:'inicio');const [t,what,find,why,tip]=HELP[k];const sec=/^p\d+$/.test(h)?'propuestas':(['research-nested'].includes(h)?'research':(['ds-health','ds-button','ai-ds'].includes(h)?(h==='ai-ds'?'ds':'ds'):h));
+const box=document.getElementById('hlp');box.style.setProperty('--c',SC[sec]||'#8B7CFF');
+document.getElementById('hlpp').innerHTML=`<h5>About this page</h5><h3>${esc(t)}</h3><p class="k">What it is</p><p class="v">${esc(what)}</p><p class="k">What you’ll find</p><p class="v">${esc(find)}</p><p class="k">What it’s for</p><p class="v">${esc(why)}</p>${tip?`<div class="tip">${esc(tip)}</div>`:''}`};
+(()=>{const d=document.createElement('div');d.id='hlp';d.innerHTML='<div id="hlpp" hidden role="dialog" aria-label="About this page"></div><button id="hlpb" aria-expanded="false" aria-controls="hlpp" title="What is this page?">?</button>';document.body.appendChild(d);
+const b=d.querySelector('#hlpb'),pp=d.querySelector('#hlpp');const set=o=>{pp.hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?'×':'?'};
+b.addEventListener('click',()=>set(pp.hidden));document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+document.addEventListener('click',e=>{if(!d.contains(e.target))set(false)});window.addEventListener('hashchange',()=>set(false))})();
 const render=()=>{
 let h=(location.hash||'#inicio').slice(1);let html,key=h;
 if(/^p\d+$/.test(h)){html=V.p(+h.slice(1));key='propuestas'}else if(h==='research-nested'){html=V[h]();key='research'}else if(h==='ds-button'||h==='ds-health'||h==='ai-ds'){html=V[h]();key='ds'}else{if(!V[h]||h==='p'){h='inicio';key='inicio'}html=V[h]()}
@@ -783,6 +823,7 @@ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset
 document.getElementById('c-open').textContent=P.filter(p=>p.st==='open').length;
 document.getElementById('c-res').textContent=R.length;
 bind(h);
+try{hlpPaint((location.hash||'#inicio').slice(1))}catch(e){}
 };
 
 const PEOPLE=TEAM.map(t=>t.n);
