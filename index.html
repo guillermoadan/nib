@@ -101,6 +101,26 @@ a.row:hover h3{text-decoration:underline;text-underline-offset:3px}
 .tile p{font-size:13.5px;color:var(--mute);margin-top:2px}
 .tile:hover .plate::before{opacity:.85}
 .two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;margin-top:64px}
+.mk{background:#18181a;border-radius:12px;padding:14px;color:#e6e6e8;font:12px/1.4 Inter,system-ui,sans-serif;display:grid;grid-template-columns:1fr 210px;gap:14px}
+.mk .cv{background:#e8e9ea;border-radius:8px;display:flex;align-items:center;justify-content:center;min-height:190px;position:relative}
+.mk .pg{background:#fff;width:96px;height:136px;box-shadow:0 1px 3px rgba(0,0,0,.2);position:relative}
+.mk .pg .bl{position:absolute;inset:-7px;border:1px dashed #E5484D;border-radius:1px}
+.mk .pg span{position:absolute;left:8px;top:8px;right:8px;height:34px;background:linear-gradient(135deg,#8B7CFF,#FF6FA8);border-radius:2px}
+.mk .pn h6{margin:0 0 8px;font-size:10px;letter-spacing:.06em;color:#8f9096;font-weight:600;text-transform:uppercase}
+.mk .rw{display:flex;gap:6px;margin-bottom:8px}
+.mk .fd{flex:1;background:#232326;border-radius:6px;padding:6px 8px;display:flex;justify-content:space-between;gap:6px;white-space:nowrap}
+.mk .fd b{font-weight:500;color:#fff}.mk .fd i{font-style:normal;color:#8f9096}
+.mk .fd.on{outline:1px solid #31EFB8}
+.mk .nt{position:absolute;right:10px;bottom:10px;background:#FFE58F;color:#3a2f00;padding:6px 8px;border-radius:4px;font-size:11px;transform:rotate(-2deg);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.mk .lbl{position:absolute;left:10px;top:8px;font-size:10px;color:#6b6d73}
+.figs{display:grid;grid-template-columns:1fr;gap:18px}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.ctx{border-left:3px solid var(--c);padding:4px 0 4px 14px;margin:10px 0}
+.ctx p{margin:0}.ctx .src{font-size:12.5px;color:var(--muted);margin-top:4px}
+.smpb{background:color-mix(in srgb,var(--c) 10%,var(--plate));border-radius:12px;padding:12px 16px;font-size:14px;margin-bottom:20px}
+.cm .when{color:var(--muted);font-size:12.5px}
+.cm .att{margin-top:10px;max-width:560px}
+@media(max-width:700px){.mk{grid-template-columns:1fr}}
 .detail{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;align-items:start}
 .blk{padding:22px 0;border-bottom:1px solid var(--line)}
 .blk h4{font-size:13px;color:var(--mute);font-weight:400;margin:0 0 8px}
@@ -310,11 +330,25 @@ recursos:()=>[`None of the ${R0.length} resources says who it’s for or why we 
 rutas:()=>['No step has a time estimate or says how you know you’re done.'],
 ds:()=>{const c=DSR.comps;return [`${c.filter(x=>!x.docs).length} of ${c.length} components have no docs page.`,`${c.filter(x=>!x.story).length} have no Storybook story.`,`${DSR.comps.filter(c=>c.pen===false).length} exist in code but have no page in Pencil App.`,'None has an owner or an accessibility check yet.']}
 };
-const smp=k=>{const S=SMP[k];if(!S)return '';const m=MISS[k]?MISS[k]():[];return `<details class="smp" style="--c:${SC[k]}"><summary><span><b>Sample · a complete ${S.t.toLowerCase()}</b> <span class="muted">What every entry should have</span></span><span class="muted">${m.length?`⚠ ${m.length} gap${m.length>1?'s':''} in our entries · `:''}Show</span></summary><div class="sm-b"><dl>${S.f.map(([l,v,r])=>`<dt>${esc(l)} ${r?'<span class="req">Required</span>':''}</dt><dd>${v}</dd>`).join('')}</dl>${m.length?`<div class="miss"><b>What’s missing in our entries</b><ul>${m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}</div></details>`};
+const smp=k=>{const S=SMP[k];if(!S)return '';const m=MISS[k]?MISS[k]():[];return `<details class="smp" style="--c:${SC[k]}"><summary><span><b>Sample · a complete ${S.t.toLowerCase()}</b> <span class="muted">What every entry should have</span></span><span class="muted">${m.length?`⚠ ${m.length} gap${m.length>1?'s':''} in our entries · `:''}Show</span></summary><div class="sm-b">${k==='propuestas'?'<p style="margin:0 0 12px"><a href="#p14">Open the full sample, #14 Physical units for print →</a> With screens, sources and a real conversation.</p>':''}<dl>${S.f.map(([l,v,r])=>`<dt>${esc(l)} ${r?'<span class="req">Required</span>':''}</dt><dd>${v}</dd>`).join('')}</dl>${m.length?`<div class="miss"><b>What’s missing in our entries</b><ul>${m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}</div></details>`};
 const head=(k,n,title,text,act='')=>`<section class="head" style="--c:${SC[k]}"><div class="chips"><span class="chip"><i></i>Section ${n}</span>${vis(k)}</div><h1>${title}</h1><p>${text}</p><p class="tag">${esc(TAG[k])}</p>${act?`<div class="act">${act}</div>`:''}</section>
 ${TRIO[k]?`<div class="trio">${TRIO[k].map(([ic,cap],i)=>`<div>${plate(ic,SC[k],['30%','50%','70%'][i])}<p class="cap">${esc(cap)}</p></div>`).join('')}</div>`:''}${smp(k)}`;
 
 const P0=[
+{id:14,sample:'https://github.com/penpot/penpot/discussions/1477',t:'Physical units for print: mm, cm and inches',st:'open',close:3,labels:['UX','Design tab','Print'],author:'Elenza',decide:'Esther',cons:['Clara','Belén','Toni'],inf:['Andy','Almu','Luis'],
+problem:'Penpot only works in pixels. Anyone designing for print (posters, badges, leaflets, signage) converts by hand, and bleed is guesswork because fields only take whole pixels. Comms runs into this at every event, and so do users: it is one of the most upvoted ideas in the public Discussions.',
+ctx:[{text:'A conference organiser wants to do the whole event branding in Penpot (posters, signage, badges, handouts) and can’t without physical units.',src:'Public Discussion #1477 · 4 participants',href:'https://github.com/penpot/penpot/discussions/1477'},{text:'Someone preparing an A5 leaflet with 3 mm bleed works out 3.78 px per mm with a calculator, then has to round 22.68 px to a whole number.',src:'Same thread, a reply'},{text:'Years later, another user asks whether anything changed and where to follow progress.',src:'Same thread, latest comment'},{text:'Size units is already a candidate in the product strategy.',src:'Issue #10126',href:'https://github.com/penpot/penpot/issues/10126'}],
+options:['Unit per file: px, mm, cm or in for the whole file','Unit per board, with optional bleed shown on the board','Keep pixels and show the mm value next to each field'],
+figs:[['today','Today: an A4 board is 794 × 1123 px and bleed has to be calculated by hand.'],['optB','Option B: the board has its own unit and a bleed field. Values are still stored in pixels.']],
+prop:'B. Each board can have its own unit, and print boards get an optional bleed. Values stay stored in pixels, so Inspect, code and the plugin API don’t change: the unit only changes how we show and type them.',
+out:['CMYK colour and print profiles','Print-ready PDF with crop marks: it gets its own proposal','Bleed in View mode: noted as an open question'],
+links:[['Public Discussion #1477 · Physical units','https://github.com/penpot/penpot/discussions/1477'],['Issue #10126 · Size units','https://github.com/penpot/penpot/issues/10126'],['Research: units and bleed in other tools','#research']],
+poll:[1,6,1],
+cm:[{a:'Elenza',when:'Mon 15 Dec · 10:12',t:'Opening this because we hit it again with the event signage. This is how I do it today: A4 preset, then a calculator. 3 mm of bleed is 11.34 px and the field only takes whole pixels.',img:'today',r:[{a:'Toni',when:'10:40',t:'Same with the stickers we printed from the video lower thirds. We exported at 300% and hoped for the best.'}]},
+{a:'Belén',when:'Mon 15 Dec · 12:05',t:'From code: storing pixels and converting only for display is the safe route. The file format, Inspect and the plugin API stay the same. The tricky part is rounding: if someone types 3 mm we must keep 11.3386 px, not 11.',r:[{a:'Clara',when:'12:31',t:'And tokens? Our spacing tokens are in px. I’d keep tokens in px and only allow other units on boards marked as print.'},{a:'Belén',when:'12:44',t:'Agreed. Otherwise a spacing token shows as 4.23 mm on a screen board and nobody wants that.'}]},
+{a:'Clara',when:'Mon 15 Dec · 16:20',t:'Option A is simpler, but it breaks mixed files. Our event file has the web banner and the poster side by side. Quick sketch of B:',img:'optB',r:[{a:'Esther',when:'16:48',t:'That’s the strongest argument for B for me. Elenza, can you link the real event file so we test with it?'},{a:'Elenza',when:'17:02',t:'Shared it in the channel: 6 print boards and 4 screen boards.'}]},
+{a:'Toni',when:'Tue 16 Dec · 09:15',t:'Could bleed also show in View mode? When we share a poster for review, people think it’s cropped wrong.',r:[{a:'Esther',when:'09:30',t:'Good one. Out of scope for this step; I’ve added it under “Not in this proposal” as an open question.'}]},
+{a:'Andy',when:'Tue 16 Dec · 11:00',t:'From the roadmap side this matches the size units candidate. If we close on B, I’ll bring it to planning in January.',r:[]}]},
 {id:13,inf:['Esther','Luis'],t:'Visual format for feature release announcements',st:'open',close:4,labels:['Comms','Release'],author:'Elenza',decide:'Elenza',cons:['Almu','Toni','Andy'],problem:'Each release is announced in a different format, so features look unequal and the comms team rebuilds assets every time.',options:['A static image per feature','A short video per feature','Video for big features, image for the rest'],prop:'Video for big features and a static template for the rest (C).',poll:[1,1,4],cm:[{a:'Toni',t:'For C we need the screens ready a week earlier to record the videos calmly.',r:[{a:'Andy',t:'Works for me as Product Owner: I’ll add it to the release checklist.'}]},{a:'Almu',t:'I can prepare a 20-second video template so every demo has the same pace.',r:[]}]},
 {id:12,inf:['Belén','Luis'],t:'Save dashboard filters per user',st:'open',close:3,labels:['UX','Dashboard'],author:'Esther',decide:'Esther',cons:['Juan','Miryam','Alex'],problem:'Dashboard filters are lost when you reload or come back from a project. It hits teams with many projects hardest.',options:['Keep them in the URL','Keep them in the user profile','Do nothing'],prop:'Store them in the profile (B) and add a shareable link as a follow-up.',poll:[2,5,0],cm:[{a:'Miryam',t:'With B we can’t share a filtered view by link. Could we combine it with A later?',r:[{a:'Juan',t:'Agreed: B now, and the link as a separate improvement.'}]},{a:'Alex',t:'B is a small backend change: we already store other preferences per user, so filters can go there too.',r:[{a:'Andy',t:'Then B for this release, and the shareable link as its own issue.'}]}]},
 {id:11,inf:['Eva','Marina'],t:'Naming colour tokens in the design system',st:'open',close:6,labels:['Design system'],author:'Guillermo',decide:'Guillermo',cons:['Clara','Natacha','Andrés Moya'],problem:'Each team names colours its own way and handoff slows down.',options:['By usage (surface, text, border)','By scale (gray-100…900)','Mixed: scale plus usage aliases'],prop:'Mixed: a scale as the base and semantic aliases on top.',poll:[1,1,4],cm:[{a:'Clara',t:'Mixed, but documenting which aliases components may use.',r:[]},{a:'Andrés Moya',t:'Mixed maps well to code: the scale becomes CSS variables and the aliases become semantic tokens components read.',r:[{a:'Guillermo',t:'Good, that settles the naming in both places at once.'}]}]},
@@ -323,7 +357,7 @@ const P0=[
 {id:8,inf:['Maria','Belén'],t:'Keyboard shortcuts to align objects',st:'done',close:-20,labels:['Workspace','Accessibility'],author:'Andy',decide:'Andy',cons:['Clara','Andrés Moya','Juan'],problem:'Aligning objects is only possible with the mouse.',options:['Alt + arrow keys','Letter shortcuts','No shortcuts'],prop:'Alt + arrows, consistent with other tools.',poll:[4,2,0],decision:'Alt + arrow keys. Documented in the accessibility chapter of the handbook.',cm:[{a:'Andrés Moya',t:'Checked the shortcuts list: Alt + arrows doesn’t clash with anything we ship today.',r:[]},{a:'Clara',t:'Then A, and we add it to the shortcuts panel.',r:[]}]},
 {id:7,inf:['Alex'],t:'Move export to the right panel',st:'closed',close:-34,labels:['Workspace'],author:'Natacha',decide:'Esther',cons:['Miryam','Juan','Guillermo'],problem:'Export is hidden in a menu.',options:['Right panel','Top bar','Leave it as it is'],prop:'Right panel.',poll:[1,1,4],decision:'Declined: research showed the current menu isn’t a problem for most people.',cm:[]}
 ];
-let P=load('props',P0);
+let P=load('props',P0);P=[...P0.filter(x=>x.sample||!P.some(y=>y.id===x.id)),...P.filter(y=>!P0.some(x=>x.sample&&x.id===y.id))];
 let votes=load('votes',{});
 
 const R0=[
@@ -406,24 +440,34 @@ return head('propuestas','01','Proposals','Every proposal says who decides, who 
 `<div class="col"><div class="tabs">${[['open','Open'],['closed','Closed'],['all','All']].map(([k,t])=>`<button class="tab ${filt===k?'on':''}" data-f="${k}">${t}</button>`).join('')}</div>
 <div class="rows">${l.map(prow).join('')||'<p class="empty">Nothing here with that filter.</p>'}</div></div>`};
 
+const MK={
+today:()=>`<div class="mk"><div class="cv"><span class="lbl">A4 · board</span><div class="pg"><span></span></div><div class="nt">3 mm bleed = 11.34 px?</div></div><div class="pn"><h6>Board</h6><div class="rw"><div class="fd"><i>Preset</i><b>A4</b></div></div><h6>Measures</h6><div class="rw"><div class="fd"><i>W</i><b>794</b></div><div class="fd"><i>H</i><b>1123</b></div></div><div class="rw"><div class="fd"><i>X</i><b>0</b></div><div class="fd"><i>Y</i><b>0</b></div></div><p style="color:#8f9096;margin:6px 0 0">Only pixels. Whole numbers.</p></div></div>`,
+optB:()=>`<div class="mk"><div class="cv"><span class="lbl">A4 poster · board in mm</span><div class="pg"><div class="bl"></div><span></span></div></div><div class="pn"><h6>Board</h6><div class="rw"><div class="fd"><i>Preset</i><b>A4</b></div><div class="fd on"><i>Unit</i><b>mm ▾</b></div></div><h6>Measures</h6><div class="rw"><div class="fd"><i>W</i><b>210 mm</b></div><div class="fd"><i>H</i><b>297 mm</b></div></div><div class="rw"><div class="fd on"><i>Bleed</i><b>3 mm</b></div></div><p style="color:#8f9096;margin:6px 0 0">Stored as px underneath: 793.7 × 1122.5</p></div></div>`,
+optA:()=>`<div class="mk" style="grid-template-columns:1fr"><div class="pn"><h6>File settings</h6><div class="rw"><div class="fd on"><i>Units for this file</i><b>mm ▾</b></div></div><p style="color:#8f9096;margin:2px 0 0">Every board, screen ones included, would show mm.</p></div></div>`};
 V.p=(id)=>{
 const p=P.find(x=>x.id===id);if(!p)return '<p class="empty">That proposal doesn’t exist.</p>';
 const mv=votes[p.id];const pol=p.poll.map((v,i)=>v+(mv===i?1:0));const tv=pol.reduce((a,b)=>a+b,0)||1;
 const L='ABC';
 return `<section class="head" style="--c:${SC.propuestas};padding-bottom:32px"><div class="chips"><a class="chip" href="#propuestas" style="text-decoration:none">« Proposals</a><span class="chip">#${p.id}</span>${status(p)}</div><h1 style="font-size:clamp(32px,4vw,48px)">${esc(p.t)}</h1><p>GitHub Discussion in penpot/rfcs · opened by ${esc(p.author)}</p></section>
 <div class="detail" style="--c:${SC.propuestas}"><div>
+${p.sample?`<div class="smpb"><b>Sample · a complete proposal.</b> Built on a real public thread, <a href="${p.sample}" target="_blank" rel="noopener">penpot/penpot Discussion #1477</a>. Names are our team’s and the conversation is written for the example.</div>`:''}
 ${p.decision?`<div class="quote" style="background:color-mix(in srgb,#2FCF8A 14%,var(--plate))"><p class="muted" style="font-size:13px;margin-bottom:8px">${p.st==='done'?'Decided':'Declined'} by ${esc(p.decide)}</p><p class="big">“${esc(p.decision)}”</p></div>`:''}
 <div class="blk" style="padding-top:0"><h4>Problem</h4><p>${esc(p.problem)}</p></div>
+${p.ctx?`<div class="blk"><h4>Where it comes from</h4>${p.ctx.map(c=>`<div class="ctx"><p>${esc(c.text)}</p><p class="src">${c.href?`<a href="${c.href}" target="_blank" rel="noopener">${esc(c.src)} ↗</a>`:esc(c.src)}</p></div>`).join('')}</div>`:''}
 <div class="blk"><h4>Options</h4>${p.options.map((o,i)=>`<p>${L[i]}. ${esc(o)}</p>`).join('')}</div>
+${p.figs?`<div class="blk"><h4>Screens</h4><div class="figs">${p.figs.map(f=>`<figure class="fig" style="margin:0">${MK[f[0]]()}<figcaption>${esc(f[1])}</figcaption></figure>`).join('')}</div></div>`:''}
 <div class="blk"><h4>Proposal</h4><p>${esc(p.prop)}</p></div>
+${p.out?`<div class="blk"><h4>Not in this proposal</h4><ul style="margin:6px 0 0;padding-left:18px">${p.out.map(o=>`<li>${esc(o)}</li>`).join('')}</ul></div>`:''}
+${p.links?`<div class="blk"><h4>Links</h4>${p.links.map(l=>`<p><a href="${l[1]}" ${l[1][0]==='#'?'':'target="_blank" rel="noopener"'}>${esc(l[0])}${l[1][0]==='#'?'':' ↗'}</a></p>`).join('')}</div>`:''}
 <h3 style="margin:32px 0 4px">${ccount(p)} comment${ccount(p)===1?'':'s'}</h3>
-${p.cm.map(m=>`<div class="cm">${av(m.a)}<div class="body"><p>${esc(m.a)} <span class="muted" style="font-size:13px">· ${esc((TM[m.a]||{role:'You'}).role)}</span></p><p style="margin-top:2px">${esc(m.t)}</p>${(m.r||[]).map(r=>`<div class="cm reply">${av(r.a)}<div class="body"><p>${esc(r.a)} <span class="muted" style="font-size:13px">· ${esc((TM[r.a]||{role:'You'}).role)}</span></p><p style="margin-top:2px">${esc(r.t)}</p></div></div>`).join('')}</div></div>`).join('')}
+${p.cm.map(m=>`<div class="cm">${av(m.a)}<div class="body"><p>${esc(m.a)} <span class="muted" style="font-size:13px">· ${esc((TM[m.a]||{role:'You'}).role)}</span></p><p style="margin-top:2px">${esc(m.t)}</p>${m.img?`<div class="att">${MK[m.img]()}</div>`:''}${m.when?`<p class="when">${esc(m.when)}</p>`:''}${(m.r||[]).map(r=>`<div class="cm reply">${av(r.a)}<div class="body"><p>${esc(r.a)} <span class="muted" style="font-size:13px">· ${esc((TM[r.a]||{role:'You'}).role)}</span></p><p style="margin-top:2px">${esc(r.t)}</p>${r.img?`<div class="att">${MK[r.img]()}</div>`:''}${r.when?`<p class="when">${esc(r.when)}</p>`:''}</div></div>`).join('')}</div></div>`).join('')}
 ${p.st==='open'?`<form id="cform" style="margin-top:16px"><label for="ctext" style="margin-top:0">Your view</label><textarea id="ctext" placeholder="If you disagree, say why and suggest an alternative."></textarea><div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn pri" type="submit">Comment</button></div></form>`:'<p class="muted" style="margin-top:16px">This proposal is closed. To reopen it, open a new one with new information.</p>'}
 </div>
 <div class="box">
 <p class="side-k">Decides</p><p style="display:flex;gap:8px;align-items:center;margin-top:8px">${av(p.decide)}${esc(p.decide)}</p>
 <p class="side-k">Consulted</p><div style="margin-top:8px;display:flex;flex-direction:column;gap:8px">${p.cons.map(c=>`<p style="display:flex;gap:8px;align-items:center">${av(c)}${esc(c)}</p>`).join('')}</div>
 <p class="side-k">Informed</p><div style="margin-top:8px;display:flex;flex-direction:column;gap:8px">${(p.inf||[]).map(c=>`<p style="display:flex;gap:8px;align-items:center">${av(c)}${esc(c)}</p>`).join('')||'<p class="muted" style="font-size:13px">Nobody yet</p>'}</div><p class="muted" style="font-size:12px;margin-top:6px">No vote; notified in Mattermost when it closes.</p>
+<p class="side-k">Area</p><p style="margin-top:6px">${p.labels.map(esc).join(' · ')}</p>
 <p class="side-k">${p.st==='open'?'Closes':'Closed'}</p><p style="margin-top:6px">${fmt(D(p.close))}</p>
 <p class="side-k">Poll · ${tv} votes</p>
 ${pol.map((v,i)=>`<button class="vote ${mv===i?'me':''}" data-v="${i}" ${p.st!=='open'?'disabled':''}><span>${L[i]}. ${esc(p.options[i])}</span><span style="text-align:right;color:var(--mute)">${v}</span><span class="bar"><i style="width:${v/tv*100}%"></i></span></button>`).join('')}
@@ -622,6 +666,7 @@ V['ai-ds']=()=>`<section class="head" style="--c:${SC.ds};padding-bottom:32px"><
 <h2 class="sub">Open questions</h2><div class="rows">${['Who owns the project, and who from development joins?','Which component goes first as the readable example? Button is a good candidate.','Do agent checks comment on GitHub, in Penpot, or both?'].map(o=>`<div class="row"><p>${esc(o)}</p></div>`).join('')}</div>
 </div>`;
 const LOG=[
+['16 Dec 2026','A complete sample proposal (#14, physical units) built on a real public thread, with screens and a longer conversation'],
 ['16 Dec 2026','Pencil health compares the Pencil App library in Penpot with the code, by name'],
 ['16 Dec 2026','Each section has a complete sample and lists what our own entries are missing'],
 ['16 Dec 2026','Design system uses real data from penpot/penpot: components, Pencil health and recent changes'],
