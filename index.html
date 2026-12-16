@@ -145,6 +145,21 @@ a.row:hover h3{text-decoration:underline;text-underline-offset:3px}
 .act-c b{font-weight:500;font-size:15px}.act-c span{font-size:12.5px;color:var(--muted)}
 .hero2{font-size:clamp(40px,5vw,64px);font-weight:400;letter-spacing:-.035em;line-height:1.02;margin:0}
 @media(max-width:800px){.acts{grid-template-columns:repeat(2,minmax(0,1fr))}.asst{padding:20px}}
+.mebtn{display:flex;align-items:center;gap:8px;height:42px;padding:0 14px 0 6px;border-radius:999px;background:var(--pill);color:var(--ink);text-decoration:none;font-size:14px;white-space:nowrap}
+.mebtn:hover{outline:1px solid var(--line)}
+.pf-h{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.pf-av{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:500;background:var(--plate)}
+.pf-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pf-c{border:1px solid var(--line);border-radius:16px;padding:20px}
+.pf-c h3{font-size:17px;font-weight:500;margin:0 0 4px}
+.pf-c .row{padding:10px 0}
+.pf-c .row h4{font-size:14.5px;font-weight:400;margin:0}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.tg:last-child{border-bottom:0}
+.sw{appearance:none;width:38px;height:22px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;flex:none;padding:0;border:0}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.sw:checked{background:#2FB872}.sw:checked::after{left:19px}
+@media(max-width:800px){.pf-g{grid-template-columns:1fr}.mebtn span{display:none}}
 .aisum{border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--c) 7%,var(--bg)),var(--bg));border-radius:14px;padding:18px 20px;margin-bottom:24px}
 .aisum summary{cursor:pointer;list-style:none}.aisum summary::-webkit-details-marker{display:none}
 .aisum .aitog::after{content:'Show details ▾'}.aisum[open] .aitog::after{content:'Hide ▴'}
@@ -453,7 +468,7 @@ const prow=(p)=>`<a class="row" href="#p${p.id}"><div><h3>${esc(p.t)} <span clas
 
 let filt='open',q='';
 const V={};
-let ME=load('me','');
+let ME=load('me','')||'Guillermo';
 const hiNow=()=>{const h=new Date().getHours();return h<13?'Good morning':h<20?'Good afternoon':'Good evening'};
 V.inicio=()=>{
 const open=P.filter(p=>p.st==='open').sort((a,b)=>a.close-b.close);
@@ -464,13 +479,13 @@ const tiles=[['propuestas','venn','Proposals',`${open.length} open, the next clo
 const acts=[['New proposal','Something to decide','newp2','propuestas'],['Find a decision','Before reopening a topic','#decisiones','decisiones'],['Check a component','Is it finished? Who owns it?','#ds-health','ds'],['Share a resource','A course, article or tool','#recursos','recursos']];
 return `<section class="asst">
 <div class="asst-top"><div><p class="muted" style="font-size:14px">${hiNow()}${ME?', '+esc(ME):''}</p><h1>What do you need today?</h1></div>
-<label class="mesel">I’m <select id="mesel" aria-label="Who you are"><option value="">choose…</option>${TEAM.map(t=>`<option ${t.n===ME?'selected':''}>${esc(t.n)}</option>`).join('')}</select></label></div>
+</div>
 <form id="askf" class="askbig"><span class="aidot" style="--c:#8B7CFF">✦</span><input type="text" id="askq" placeholder="Ask Nib: what did we decide about empty states?" aria-label="Ask Nib" autocomplete="off"><button class="btn pri" type="submit">Ask</button></form>
 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">${['What closes this week?','What did we decide about empty states?','Where are the button guidelines?','How do I propose something?'].map(x=>`<button class="tab" data-ask="${esc(x)}">${esc(x)}</button>`).join('')}</div>
 <div id="aska" class="aska">${askA}</div>
 <div class="acts">${acts.map(([t,d,h,k])=>h[0]==='#'?`<a class="act-c" href="${h}" style="--c:${SC[k]}"><b>${t}</b><span>${d}</span></a>`:`<button class="act-c" id="${h}" style="--c:${SC[k]}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>
 </section>
-<div class="two" style="margin-top:8px"><div><div class="sec-t"><h2>${ME?'Needs you':'Closing soon'}</h2><a href="#propuestas" class="muted" style="font-size:14px">All proposals</a></div><div class="rows">${ME?(mine.map(([p,why,c])=>`<a class="row" href="#p${p.id}"><div><h3>${esc(p.t)} <span class="muted" style="font-weight:400">#${p.id}</span></h3><div class="meta">${lab(why,c)}<span>Closes ${fmt(D(p.close))}</span></div></div><div class="right"><span class="muted" style="font-size:13px">${ccount(p)} comments</span></div></a>`).join('')||'<p class="empty">Nothing needs you right now. Nice.</p>'):(open.slice(0,3).map(prow).join('')||'<p class="empty">No open proposals.</p>')}</div>${ME?'':'<p class="muted" style="font-size:13px;margin-top:10px">Tell Nib who you are (top right) to see only what needs you.</p>'}</div>
+<div class="two" style="margin-top:8px"><div><div class="sec-t"><h2>${ME?'Needs you':'Closing soon'}</h2><a href="#propuestas" class="muted" style="font-size:14px">All proposals</a></div><div class="rows">${ME?(mine.map(([p,why,c])=>`<a class="row" href="#p${p.id}"><div><h3>${esc(p.t)} <span class="muted" style="font-weight:400">#${p.id}</span></h3><div class="meta">${lab(why,c)}<span>Closes ${fmt(D(p.close))}</span></div></div><div class="right"><span class="muted" style="font-size:13px">${ccount(p)} comments</span></div></a>`).join('')||'<p class="empty">Nothing needs you right now. Nice.</p>'):(open.slice(0,3).map(prow).join('')||'<p class="empty">No open proposals.</p>')}</div></div>
 <div><div class="sec-t"><h2>This week</h2></div><div class="box digest"><p class="muted" style="font-size:13px;margin-bottom:10px">Also posted in Mattermost every Monday</p><p>${open.filter(p=>p.close<=5).length} proposals close this week</p>${open.filter(p=>p.close<=5).map(p=>`<p class="muted">#${p.id} ${esc(p.t)} · ${fmt(D(p.close))}</p>`).join('')}<p style="margin-top:12px">Weekly update · ${wd(thu)} 12:30</p><p style="margin-top:12px">Resource · <a href="${esc(res.u)}" target="_blank" rel="noopener">${esc(res.t)}</a></p></div></div></div>
 <section class="head" style="padding-top:96px"><div class="chips"><span class="chip">Nib</span><span class="chip">Product team</span><span class="chip">v0.1</span></div><h2 class="hero2">Design better,<br>design together.</h2><p>Proposals with a closing date, decisions written down, and everything the team learns, in one place. The work itself happens on GitHub.</p></section>
 <div class="grid g3">${tiles.map(([k,ic,t,d],i)=>`<a class="tile" href="#${k}">${plate(ic,SC[k],['35%','50%','65%','50%'][i%4])}<h3>${t}</h3><p>${esc(d)}</p></a>`).join('')}</div>
@@ -722,6 +737,7 @@ V['ai-ds']=()=>`<section class="head" style="--c:${SC.ds};padding-bottom:32px"><
 <h2 class="sub">Open questions</h2><div class="rows">${['Who owns the project, and who from development joins?','Which component goes first as the readable example? Button is a good candidate.','Do agent checks comment on GitHub, in Penpot, or both?'].map(o=>`<div class="row"><p>${esc(o)}</p></div>`).join('')}</div>
 </div>`;
 const LOG=[
+['16 Dec 2026','Each person has a profile: their work, what they look after, their learning and notifications'],
 ['16 Dec 2026','Home starts with an assistant: ask Nib, see what needs you, and the common actions'],
 ['16 Dec 2026','A ? bubble on every page explains what it is, what it holds and what it’s for; AI summaries fold away'],
 ['16 Dec 2026','Every proposal opens with an AI summary of the thread'],
@@ -795,6 +811,32 @@ return `<section class="head" style="--c:${SC.ds};padding-bottom:32px"><div clas
 <h2 class="sub">The checks</h2><div class="rows">${DSRC.map(c=>`<div class="row"><div><h3>${c[0]}</h3><p class="muted" style="font-size:14px;margin-top:4px">${c[2]}</p></div><span>${lab('Automatic','#2FCF8A')}</span></div>`).join('')}${[['Accessibility','Keyboard, visible focus and contrast pass.'],['Same variants in Penpot and code','Variants and properties in the Pencil library match ui/ds. Today we only match names.']].map(c=>`<div class="row"><div><h3>${c[0]}</h3><p class="muted" style="font-size:14px;margin-top:4px">${c[1]}</p></div><span>${lab('Not checked yet','#A3A5AC')}</span></div>`).join('')}</div>
 <p class="muted" style="font-size:13px;margin-top:16px">${dsSrc()}. The checks are the contribution criteria of the Design system page, made automatic.</p>
 </div>`};
+let NOTIF=load('notif',{cons:true,close:true,digest:true,decided:true,mention:false});
+V.me=()=>{const t=TM[ME]||{n:ME,ini:ME.slice(0,2).toUpperCase(),role:''};
+const open=P.filter(p=>p.st==='open'),done=P.filter(p=>p.st!=='open');
+const tags=p=>[p.st==='open'&&p.decide===ME&&['You decide','#8B7CFF'],p.st==='open'&&p.cons.includes(ME)&&['Your view is asked','#FF7A59'],p.st==='open'&&(p.inf||[]).includes(ME)&&['You’ll be informed','#A3A5AC'],p.author===ME&&['You opened it','#19C6D6'],p.st!=='open'&&p.decide===ME&&['You decided','#2FCF8A']].filter(Boolean);
+const work=[...open,...done].filter(p=>tags(p).length).map(p=>`<a class="row" href="#p${p.id}"><div><h4>${esc(p.t)} <span class="muted">#${p.id}</span></h4><div class="meta" style="margin-top:6px">${tags(p).map(([w,c])=>lab(w,c)).join('')}${p.st==='open'?`<span>Closes ${fmt(D(p.close))}</span>`:''}</div></div></a>`);
+const chaps=CH.filter(c=>c.ow===ME);const lv=AIL.find(l=>l.t===aiLevel);
+const rtk=Object.keys(RU).find(k=>(steps[k]||[]).some(Boolean));const rt=rtk?RU[rtk]:null;const rdone=rtk?(steps[rtk]||[]).filter(Boolean).length:0;
+const myres=R.filter(r=>r.by===ME),myrec=R.filter(r=>recs[r.t]);
+const mysx=SX.filter(x=>x.a===ME||x.a==='You');
+const nl=[['cons','When my view is asked in a proposal'],['close','A day before a proposal I’m in closes'],['decided','When a proposal I’m in is decided'],['digest','The weekly digest, on Mondays'],['mention','Every new comment in proposals I’m in']];
+return `<section class="head" style="padding-bottom:28px"><div class="chips"><span class="chip">Your profile</span><span class="chip">Only you see this page</span></div>
+<div class="pf-h" style="justify-content:center;margin-top:8px"><div class="pf-av">${esc(t.ini)}</div><div style="text-align:left"><h1 style="font-size:clamp(32px,4vw,48px);margin:0">${esc(ME)}</h1><p style="margin:4px 0 0">${esc(t.role||'')}</p></div></div></section>
+<div class="col" style="max-width:1000px">
+<div class="pf-g">
+<div class="pf-c" style="grid-column:1/-1"><h3>My work</h3><p class="muted" style="font-size:13.5px">Proposals you open, decide, are consulted on or informed about. From GitHub.</p><div class="rows" style="margin-top:8px">${work.join('')||'<p class="empty">Nothing right now.</p>'}</div></div>
+<div class="pf-c"><h3>What I look after</h3><p class="muted" style="font-size:13.5px">Things you own, so people know who to ask.</p><div class="rows" style="margin-top:8px">${chaps.map(c=>`<a class="row" href="#handbook"><div><h4>Handbook ${esc(c.n)} · ${esc(c.t)}</h4><p class="muted" style="font-size:12.5px;margin-top:4px">${c.body?'Published':'To write'}</p></div></a>`).join('')}${ME==='Guillermo'?`<a class="row" href="#research-nested"><div><h4>Research · Nested properties</h4><p class="muted" style="font-size:12.5px;margin-top:4px">Research page</p></div></a>`:''}<div class="row"><div><h4 class="muted">Pencil components</h4><p class="muted" style="font-size:12.5px;margin-top:4px">No owners set yet. <a href="#ds-health">See components</a></p></div></div></div></div>
+<div class="pf-c"><h3>My learning</h3><p class="muted" style="font-size:13.5px">Saved in this browser. Nobody else sees it.</p><div class="rows" style="margin-top:8px">
+<a class="row" href="#ai"><div><h4>AI level</h4><p class="muted" style="font-size:12.5px;margin-top:4px">${lv?lv.t+' · '+esc(lv.try[0]):'Not chosen yet. Pick where you are.'}</p></div></a>
+<a class="row" href="#rutas"><div><h4>Learning path</h4><p class="muted" style="font-size:12.5px;margin-top:4px">${rt?`${esc(rt.t)} · ${rdone} of ${rt.s.length} steps`:'Not started.'}</p></div></a>
+<a class="row" href="#recursos"><div><h4>Resources</h4><p class="muted" style="font-size:12.5px;margin-top:4px">${myres.length} shared · ${myrec.length} recommended${myres.length?': '+myres.slice(0,2).map(r=>esc(r.t)).join(', '):''}</p></div></a></div></div>
+<div class="pf-c"><h3>Skill exchange</h3><p class="muted" style="font-size:13.5px">What you offer and what you’re looking for, so others find you.</p><div class="rows" style="margin-top:8px">${mysx.map(x=>`<div class="row"><div><div class="meta" style="margin:0 0 6px">${lab(x.k,x.k==='Offer'?'#2FCF8A':x.k==='Ask'?'#8B7CFF':'#19C6D6')}</div><h4>${esc(x.t)}</h4></div></div>`).join('')||'<p class="empty" style="padding:8px 0">Nothing yet.</p>'}<a class="btn" href="#labs" style="margin-top:10px">Offer or ask something</a></div></div>
+<div class="pf-c"><h3>Notifications in Mattermost</h3><p class="muted" style="font-size:13.5px">Nib only tells you what concerns you.</p><div style="margin-top:8px">${nl.map(([k,l])=>`<label class="tg">${l}<input type="checkbox" class="sw" data-nt="${k}" ${NOTIF[k]?'checked':''}></label>`).join('')}</div></div>
+</div>
+<p class="muted" style="font-size:13px;margin-top:24px">Nothing on this page measures you: no activity counts, no comparisons. In the real Nib you sign in with GitHub and this page fills itself.</p>
+<div class="box" style="margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between"><p class="muted" style="font-size:13px;margin:0">Prototype only: see Nib as someone else</p><select id="mesel" aria-label="View as" style="width:auto">${TEAM.map(x=>`<option ${x.n===ME?'selected':''}>${esc(x.n)}</option>`).join('')}</select></div>
+</div>`};
 V.rituales=()=>{const thu=nextDow(4);
 const rec=[
 {d:`${wd(thu)} ${fmt(thu)}`,s:'Every Thursday · 12:30–13:30',t:'Weekly update',x:'The whole team shares what moved this week and what’s blocked.',b:lab('Weekly',SC.rituales)},
@@ -839,6 +881,7 @@ ds:['Design system','Pencil, in Penpot and in code.','Foundations, components, a
 'ds-health':['Pencil health','How finished each component is.','Automatic checks per component: Storybook, docs, tokens, and whether it’s in Pencil App.','Pick what to fix next, with data.'],
 'ds-button':['A component page','An example of what every component page should have.','Status, owner, health, preview, recent changes from GitHub, and do’s and don’ts.','One place to understand a component before using or changing it.'],
 labs:['Labs','Ideas we are exploring.','Concepts inspired by Spotify’s Backstage plugins, with the problem each solves.','Try ideas without committing to them.','Nothing here is decided.'],
+me:['Your profile','Your own page in Nib.','Your proposals and decisions, what you look after, your learning, your Skill exchange posts and your notifications.','See what concerns you in one place, without searching.','Only you see it, and nothing here measures you.'],
 changelog:['Changelog','What changed in Nib.','Every change to this site, newest first.','See what’s new since your last visit.']};
 const hlpPaint=(h)=>{const k=/^p\d+$/.test(h)?'pdetail':(HELP[h]?h:'inicio');const [t,what,find,why,tip]=HELP[k];const sec=/^p\d+$/.test(h)?'propuestas':(['research-nested'].includes(h)?'research':(['ds-health','ds-button','ai-ds'].includes(h)?(h==='ai-ds'?'ds':'ds'):h));
 const box=document.getElementById('hlp');box.style.setProperty('--c',SC[sec]||'#8B7CFF');
@@ -851,7 +894,7 @@ const render=()=>{
 let h=(location.hash||'#inicio').slice(1);let html,key=h;
 if(/^p\d+$/.test(h)){html=V.p(+h.slice(1));key='propuestas'}else if(h==='research-nested'){html=V[h]();key='research'}else if(h==='ds-button'||h==='ds-health'||h==='ai-ds'){html=V[h]();key='ds'}else{if(!V[h]||h==='p'){h='inicio';key='inicio'}html=V[h]()}
 const showSearch=true;
-main.innerHTML=`<div class="top">${showSearch?`<label class="search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg><input id="q" type="text" placeholder="Search ${h==='recursos'?'resources':h==='propuestas'?'proposals':'this page'}" value="${esc(h==='recursos'?rq:(h==='propuestas'?q:(qs[h]||'')))}" aria-label="Search"></label>`:''}</div><div class="fade">${html}${h!=='inicio'?`<div class="box" style="margin-top:72px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><div><h3>Help improve this page</h3><p class="muted" style="font-size:14px;margin-top:4px">Something wrong, missing or out of date? Anyone in the team can change it.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="improve">Propose a change</button><span class="btn" title="In the real hub this opens the page’s file in the repo" style="cursor:default;opacity:.6">Edit on GitHub ↗</span></div></div>`:''}</div><footer class="foot"><div><p class="big">Open source.<br><span>Open decisions.</span></p><p class="muted" style="font-size:13px;margin-top:14px">Nib · Penpot product team · v0.1 · The work happens on GitHub</p></div><nav><a href="#changelog">Changelog</a><a href="#propuestas">Proposals</a><a href="#decisiones">Decisions</a><a href="#handbook">Handbook</a><a href="#recursos">Resources</a><a href="#rituales">Rituals</a></nav></footer>`;
+main.innerHTML=`<div class="top">${showSearch?`<label class="search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg><input id="q" type="text" placeholder="Search ${h==='recursos'?'resources':h==='propuestas'?'proposals':'this page'}" value="${esc(h==='recursos'?rq:(h==='propuestas'?q:(qs[h]||'')))}" aria-label="Search"></label>`:''}<a class="mebtn" href="#me" title="Your profile">${av(ME)}<span>${esc(ME)}</span></a></div><div class="fade">${html}${h!=='inicio'?`<div class="box" style="margin-top:72px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><div><h3>Help improve this page</h3><p class="muted" style="font-size:14px;margin-top:4px">Something wrong, missing or out of date? Anyone in the team can change it.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="improve">Propose a change</button><span class="btn" title="In the real hub this opens the page’s file in the repo" style="cursor:default;opacity:.6">Edit on GitHub ↗</span></div></div>`:''}</div><footer class="foot"><div><p class="big">Open source.<br><span>Open decisions.</span></p><p class="muted" style="font-size:13px;margin-top:14px">Nib · Penpot product team · v0.1 · The work happens on GitHub</p></div><nav><a href="#changelog">Changelog</a><a href="#propuestas">Proposals</a><a href="#decisiones">Decisions</a><a href="#handbook">Handbook</a><a href="#recursos">Resources</a><a href="#rituales">Rituals</a></nav></footer>`;
 document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===key));
 document.getElementById('c-open').textContent=P.filter(p=>p.st==='open').length;
 document.getElementById('c-res').textContent=R.length;
@@ -928,7 +971,7 @@ main.querySelectorAll('[data-go-lab]').forEach(b=>b.onclick=()=>{const t=documen
 main.querySelectorAll('[data-sxr]').forEach(b=>b.onclick=()=>{b.classList.toggle('me');b.textContent=b.classList.contains('me')?'You’re in ✓':'I’m in'});
 const sxf=document.getElementById('sxf');if(sxf)sxf.onsubmit=e=>{e.preventDefault();const t=document.getElementById('sxt').value.trim();if(!t)return;SX.unshift({k:document.getElementById('sxk').value,a:'You',t,d:'Added just now.'});save('sx',SX);render()};
 const askf=document.getElementById('askf');const doAsk=(v)=>{askA=askNib(v);const a=document.getElementById('aska');if(a)a.innerHTML=askA};if(askf)askf.onsubmit=e=>{e.preventDefault();doAsk(document.getElementById('askq').value)};
-const ms=document.getElementById('mesel');if(ms)ms.onchange=()=>{ME=ms.value;save('me',ME);render()};const np2=document.getElementById('newp2');if(np2)np2.onclick=newProp;
+const ms=document.getElementById('mesel');if(ms)ms.onchange=()=>{ME=ms.value;save('me',ME);render()};main.querySelectorAll('[data-nt]').forEach(c=>c.onchange=()=>{NOTIF[c.dataset.nt]=c.checked;save('notif',NOTIF)});const np2=document.getElementById('newp2');if(np2)np2.onclick=newProp;
 main.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>{document.getElementById('askq').value=b.dataset.ask;doAsk(b.dataset.ask)});
 main.querySelectorAll('[data-sb]').forEach(b=>b.onclick=()=>{sbState=b.dataset.sb;render()});
 const dp=document.getElementById('ds-prop');if(dp)dp.onclick=()=>{newProp();document.getElementById('pt').value='Button: ';document.getElementById('pl').value='Design system';document.getElementById('pd').value='Clara'};
