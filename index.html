@@ -56,6 +56,18 @@ main{position:relative;z-index:1;padding:24px clamp(16px,4vw,56px) 100px;max-wid
 .btn{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 20px;border-radius:999px;border:0;background:var(--pill);cursor:pointer;font-size:15px;white-space:nowrap;text-decoration:none;color:var(--ink)}
 .btn.pri{background:var(--ink);color:var(--bg)}
 .btn:hover{opacity:.85}
+.smp{margin:0 auto 48px;max-width:980px;border:1px dashed color-mix(in srgb,var(--c) 55%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--c) 5%,var(--bg))}
+.smp summary{cursor:pointer;list-style:none;padding:16px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.smp summary::-webkit-details-marker{display:none}
+.smp summary b{font-weight:600}.smp summary .muted{font-size:13px}
+.smp .sm-b{padding:0 20px 20px}
+.smp dl{display:grid;grid-template-columns:170px 1fr;gap:0;margin:0;border-top:1px solid var(--line)}
+.smp dt,.smp dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.smp dt{color:var(--muted);display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap}
+.smp .req{font-size:10.5px;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ink)}
+.smp .miss{margin-top:16px;padding:12px 14px;border-radius:10px;background:#FFF4E5;color:#7A4A00;font-size:13.5px}
+.smp .miss ul{margin:6px 0 0;padding-left:18px}
+@media(max-width:640px){.smp dl{grid-template-columns:1fr}.smp dt{border-bottom:0;padding-bottom:0}}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:56px}
 .plate{border-radius:16px;background:var(--plate);overflow:hidden;position:relative;aspect-ratio:16/10}
 .plate::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at var(--gx,50%) 105%,color-mix(in srgb,var(--c) 70%,transparent),transparent 70%)}
@@ -279,8 +291,28 @@ ai:[['nodes','Start where you are'],['dots','Install what works'],['persp','Buil
 const TAG={propuestas:'Speak now, or forever hold your feedback.',decisiones:'No more “I would have done it differently”.',handbook:'Read it before you ask. Fix it if it’s wrong.',recursos:'Bookmarks are where good intentions go to die. Share them here instead.',rutas:'Nobody is born knowing Penpot. Not even us.',research:'Steal like an artist. Cite like a researcher.',rituales:'Fewer meetings. Better decisions.',team:'Who to thank. And, nicely, who to ask.',ds:'If it’s not in Pencil, it’s a one-off. Make it count.',ai:'Nobody is behind. Some of us just started earlier.',labs:'Steal like Spotify. Ship like Penpot.'};
 const VIS={propuestas:0,decisiones:0,handbook:1,ds:1,recursos:1,rutas:0,research:0,rituales:0,ai:0,changelog:1,labs:0};
 const vis=(k)=>VIS[k]?'<span class="chip" title="Can be published openly, like the rest of Penpot">Public</span>':'<span class="chip" title="Only for the team">Internal</span>';
+
+const SMP={
+propuestas:{t:'Proposal',f:[['Title','Save dashboard filters per user',1],['Problem','Dashboard filters are lost when you reload or come back from a project. It hits teams with many projects hardest: support gets about two tickets a month about it.',1],['Options','A · Keep them in the URL<br>B · Keep them in the user profile<br>C · Do nothing',1],['Proposal','B now, and a shareable link (A) as a separate improvement.',1],['Who decides','Esther',1],['Consulted','Juan, Miryam (design) · Alex (dev)',1],['Informed','Belén, Luis',1],['Closes','3 working days · Fri 19 Dec',1],['Area','UX · Dashboard',1],['Links','Issue #12345 · related research page',0]]},
+decisiones:{t:'Decision',f:[['Decision','Filters are saved in the user profile.',1],['Why','Smallest change that solves the problem for every user; the URL option breaks when people move between projects.',1],['Decided by','Esther, on Fri 19 Dec',1],['From proposal','#12 Save dashboard filters per user',1],['Work','Issue #12345 · PR #12400',1],['Not decided','The shareable link: it gets its own proposal.',0],['Review','After the next release, check support tickets.',0]]},
+handbook:{t:'Handbook chapter',f:[['Chapter','02 · How we work and decide',1],['What it’s for','How proposals, decisions and rituals fit together, so nobody has to ask.',1],['Owner','Esther',1],['Version','0.2 · last reviewed 16 Dec',1],['Body','Short sections, one idea each, with links to real proposals as examples.',1],['Open questions','Who decides when two areas disagree?',0]]},
+recursos:{t:'Resource',f:[['Title','Laws of UX',1],['Type and topic','Website · Psychology',1],['Link','lawsofux.com',1],['For whom','Product designers, especially if you are new to UX heuristics',1],['Why we recommend it','Short, visual and easy to cite in a design review.',1],['Time','15 min to skim, then as a reference',0],['Recommended by','Miryam',1]]},
+rutas:{t:'Learning path step',f:[['Profile','New product designer',1],['Step','Review the last 5 closed decisions',1],['Why','You’ll understand how we decide before you join a discussion.',1],['Time','About 1 hour',1],['Done when','You can explain one decision to someone else, and why it went that way.',1],['Ask','Your buddy, or #design-team',0]]},
+research:{t:'Research page',f:[['Question','How do other tools let you expose properties of nested components?',1],['Tools reviewed','Figma, Sketch, Framer',1],['What users ask for','Each request with its tool, a link to the thread and the number of replies.',1],['Findings','3 to 5 points, each with its source.',1],['Proposal for Penpot','What we would do, and what we would not.',1],['Next step','Story #11738, or a proposal to decide',1],['Owner and date','Guillermo · Dec 2026',1]]},
+rituales:{t:'Ritual',f:[['Name','KUXUI',1],['What it’s for','Share and unblock UX and UI questions across product.',1],['When','Every other Wednesday · 12:30–13:00, only if there’s a topic',1],['Who','Product designers; devs invited when the topic needs them',1],['Bring','The topic and a screen or file link, in the channel by Tuesday',1],['Notes','In the proposal it affects, or in the weekly notes',1]]},
+ai:{t:'Template or skill',f:[['Name','Adoption job story',1],['For what','Writing a job story for a core product feature',1],['Level','Daily',1],['How to use it','/adoption-user-story, then paste the issue or your notes',1],['Result goes to','The issue on GitHub',1],['Example','Story #11738 nested properties',0],['Owner','Who keeps it up to date',1]]},
+ds:{t:'Component page',f:[['Name and status','Button · Stable',1],['What it’s for','Triggers an action: save, create, confirm. One primary per view.',1],['Owner','Who answers questions about it',1],['Variants','Primary, secondary, ghost, destructive',1],['Tokens','Colour, type, spacing and radius from Foundations only',1],['Accessibility','Keyboard, visible focus, contrast checked',1],['Storybook and docs','A story and a docs page (.mdx)',1],['Do and don’t','Three of each, with examples',1],['Links','Code in ui/ds · Pencil in Penpot',1]]}};
+const MISS={
+propuestas:()=>{const o=[];const nl=P.filter(p=>!p.links).length;if(nl)o.push(`${nl} of ${P.length} proposals don’t link to an issue, PR or research yet.`);P.filter(p=>!(p.inf||[]).length).forEach(p=>o.push(`#${p.id} has nobody to inform.`));P.filter(p=>(p.options||[]).length<2).forEach(p=>o.push(`#${p.id} has fewer than two options.`));return o},
+decisiones:()=>{const d=P.filter(p=>p.st!=='open');return d.length?[`None of the ${d.length} decisions link to the issue or PR where the work happens.`,`None says when to review it.`]:[]},
+handbook:()=>{const e=CH.filter(c=>!c.body);return [e.length?`${e.length} of ${CH.length} chapters have no text yet.`:'' ,'No chapter says when it was last reviewed.'].filter(Boolean)},
+recursos:()=>[`None of the ${R0.length} resources says who it’s for or why we recommend it.`],
+rutas:()=>['No step has a time estimate or says how you know you’re done.'],
+ds:()=>{const c=DSR.comps;return [`${c.filter(x=>!x.docs).length} of ${c.length} components have no docs page.`,`${c.filter(x=>!x.story).length} have no Storybook story.`,'None has an owner or an accessibility check yet.']}
+};
+const smp=k=>{const S=SMP[k];if(!S)return '';const m=MISS[k]?MISS[k]():[];return `<details class="smp" style="--c:${SC[k]}"><summary><span><b>Sample · a complete ${S.t.toLowerCase()}</b> <span class="muted">What every entry should have</span></span><span class="muted">${m.length?`⚠ ${m.length} gap${m.length>1?'s':''} in our entries · `:''}Show</span></summary><div class="sm-b"><dl>${S.f.map(([l,v,r])=>`<dt>${esc(l)} ${r?'<span class="req">Required</span>':''}</dt><dd>${v}</dd>`).join('')}</dl>${m.length?`<div class="miss"><b>What’s missing in our entries</b><ul>${m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}</div></details>`};
 const head=(k,n,title,text,act='')=>`<section class="head" style="--c:${SC[k]}"><div class="chips"><span class="chip"><i></i>Section ${n}</span>${vis(k)}</div><h1>${title}</h1><p>${text}</p><p class="tag">${esc(TAG[k])}</p>${act?`<div class="act">${act}</div>`:''}</section>
-${TRIO[k]?`<div class="trio">${TRIO[k].map(([ic,cap],i)=>`<div>${plate(ic,SC[k],['30%','50%','70%'][i])}<p class="cap">${esc(cap)}</p></div>`).join('')}</div>`:''}`;
+${TRIO[k]?`<div class="trio">${TRIO[k].map(([ic,cap],i)=>`<div>${plate(ic,SC[k],['30%','50%','70%'][i])}<p class="cap">${esc(cap)}</p></div>`).join('')}</div>`:''}${smp(k)}`;
 
 const P0=[
 {id:13,inf:['Esther','Luis'],t:'Visual format for feature release announcements',st:'open',close:4,labels:['Comms','Release'],author:'Elenza',decide:'Elenza',cons:['Almu','Toni','Andy'],problem:'Each release is announced in a different format, so features look unequal and the comms team rebuilds assets every time.',options:['A static image per feature','A short video per feature','Video for big features, image for the rest'],prop:'Video for big features and a static template for the rest (C).',poll:[1,1,4],cm:[{a:'Toni',t:'For C we need the screens ready a week earlier to record the videos calmly.',r:[{a:'Andy',t:'Works for me as Product Owner: I’ll add it to the release checklist.'}]},{a:'Almu',t:'I can prepare a 20-second video template so every demo has the same pace.',r:[]}]},
@@ -581,6 +613,7 @@ V['ai-ds']=()=>`<section class="head" style="--c:${SC.ds};padding-bottom:32px"><
 <h2 class="sub">Open questions</h2><div class="rows">${['Who owns the project, and who from development joins?','Which component goes first as the readable example? Button is a good candidate.','Do agent checks comment on GitHub, in Penpot, or both?'].map(o=>`<div class="row"><p>${esc(o)}</p></div>`).join('')}</div>
 </div>`;
 const LOG=[
+['16 Dec 2026','Each section has a complete sample and lists what our own entries are missing'],
 ['16 Dec 2026','Design system uses real data from penpot/penpot: components, Pencil health and recent changes'],
 ['15 Dec 2026','Nib is for the product team; comms joins for image and video'],
 ['2 Dec 2026','Closing windows: 24 hours, 3 days by default or 5 for big changes; the decider can close early'],
